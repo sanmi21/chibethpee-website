@@ -1,0 +1,65 @@
+/* Base + shared pieces. Section styles live in each component. */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  font-family: var(--font-body); font-size: var(--step-0); line-height: 1.6;
+  color: var(--text); background: var(--bg);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 1px; }
+.ink :focus-visible { outline-color: var(--ink-text); }
+::selection { background: var(--accent); color: var(--accent-contrast); }
+
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--section); }
+
+/* Display type */
+.display { font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: 760; letter-spacing: -0.022em; line-height: 1.02; }
+h2.display { font-size: var(--step-5); }
+
+/* Drawing-sheet labels: "02 / Track record" */
+.label { font-family: var(--font-mono); font-size: var(--step--1); font-weight: 500; letter-spacing: .02em; color: var(--text-muted); display: flex; gap: var(--s1); align-items: baseline; }
+.label b { color: var(--accent); font-weight: 500; }
+.ink .label { color: var(--ink-muted); }
+.ink .label b { color: var(--ink-accent); }
+
+.section-head { display: grid; gap: var(--s2); margin-bottom: var(--s6); }
+.section-head h2 { max-width: 15ch; }
+
+/* Buttons: one primary style, used for the one action */
+.btn {
+  display: inline-flex; align-items: center; gap: var(--s1);
+  font: 600 var(--step-0)/1 var(--font-body); text-decoration: none;
+  padding: 15px 22px; border-radius: var(--radius); border: 1px solid transparent;
+  background: var(--accent); color: var(--accent-contrast); cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease), background-color var(--dur-micro) var(--ease);
+}
+.btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+.btn:active { transform: translateY(0) scale(.98); transition-duration: 80ms; }
+.btn svg { width: 18px; height: 18px; transition: transform var(--dur-ui) var(--ease); }
+.btn:hover svg { transform: translateX(3px); }
+.textlink { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--border-strong); transition: text-decoration-color var(--dur-micro) var(--ease); }
+.textlink:hover { text-decoration-color: currentColor; }
+
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: absolute; left: var(--s2); top: -100px; z-index: 100; background: var(--text); color: var(--bg); padding: 10px 16px; }
+.skip-link:focus { top: var(--s2); }
+
+/* ── Motion: reveal on scroll (only for elements marked data-reveal) ── */
+.motion [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity var(--dur-reveal) var(--ease), transform var(--dur-reveal) var(--ease); transition-delay: calc(var(--i, 0) * var(--stagger)); }
+.motion [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* Cursor-aware highlight. Moves a pseudo-element with transform; fades with opacity. */
+[data-glow] { position: relative; overflow: hidden; isolation: isolate; }
+[data-glow]::before {
+  content: ""; position: absolute; z-index: -1; width: 360px; height: 360px; left: -180px; top: -180px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(163, 58, 46, .09), transparent);
+  transform: translate(var(--mx, -999px), var(--my, -999px)); opacity: 0;
+  transition: opacity var(--dur-ui) var(--ease); pointer-events: none;
+}
+[data-glow]:hover::before { opacity: 1; }
+@media (hover: none) { [data-glow]::before { display: none; } }

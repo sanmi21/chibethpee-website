@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction A: Corporate &amp; Trustworthy</title>
+<link rel="icon" href="../public/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../src/styles/tokens.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --font-display: "Libre Baskerville", Georgia, serif; --font-body: "Source Sans 3", system-ui, sans-serif; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: var(--font-body); color: var(--color-text); background: var(--color-bg); line-height: 1.6; font-size: 1.0625rem; }
+  .wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--space-4); }
+  header { border-bottom: 3px solid var(--color-primary); background: #fff; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-block: var(--space-3); flex-wrap: wrap; }
+  header img { height: 56px; width: auto; }
+  nav ul { display: flex; gap: var(--space-4); list-style: none; padding: 0; flex-wrap: wrap; }
+  nav a { color: var(--color-secondary); text-decoration: none; font-weight: 600; }
+  nav a:hover { color: var(--color-primary); }
+  .hero { background: var(--color-secondary); color: var(--color-cream); padding: var(--space-6) 0; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; font-weight: 700; color: var(--color-primary-on-dark); }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.15; margin: var(--space-3) 0; max-width: 18ch; }
+  .hero p { max-width: 56ch; opacity: .92; }
+  .actions { display: flex; gap: var(--space-3); margin-top: var(--space-5); flex-wrap: wrap; }
+  .btn { display: inline-block; padding: .85rem 1.5rem; border-radius: var(--radius); font-weight: 700; text-decoration: none; }
+  .btn-primary { background: var(--color-primary); color: #fff; }
+  .btn-primary:hover { background: var(--color-primary-dark); }
+  .btn-ghost { border: 2px solid var(--color-cream); color: var(--color-cream); }
+  .trust { background: var(--color-bg-alt); padding: var(--space-4) 0; font-size: .95rem; color: var(--color-text-muted); }
+  .trust strong { color: var(--color-secondary); }
+  section.services { padding: var(--space-6) 0; }
+  h2 { font-family: var(--font-display); color: var(--color-secondary); font-size: clamp(1.6rem, 3vw, 2.25rem); }
+  .rule { width: 64px; height: 3px; background: var(--color-primary); margin: var(--space-3) 0 var(--space-5); }
+  .grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { border: 1px solid var(--color-border); border-top: 4px solid var(--color-secondary); padding: var(--space-4); border-radius: 0 0 var(--radius) var(--radius); }
+  .card h3 { color: var(--color-secondary); font-size: 1.15rem; margin-bottom: var(--space-2); }
+  .card p { color: var(--color-text-muted); font-size: .95rem; }
+  :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <img src="../public/assets/img/logo-simple.svg" alt="Chibethpee Integrated Resources (Nig.) Limited">
+  <nav aria-label="Main"><ul><li><a href="#">Home</a></li><li><a href="#">About</a></li><li><a href="#">Services</a></li><li><a href="#">Contact</a></li></ul></nav>
+</div></header>
+<main>
+  <section class="hero"><div class="wrap">
+    <p class="eyebrow">Facility Management · Lagos &amp; Abuja</p>
+    <h1>Professional services that stand the test of time.</h1>
+    <p>A firm of professionals delivering facility management, construction works, security and surveillance installation, and infrastructure maintenance for corporate, governmental and non-governmental organisations.</p>
+    <div class="actions"><a class="btn btn-primary" href="#">Request a quote</a><a class="btn btn-ghost" href="#">Our services</a></div>
+  </div></section>
+  <div class="trust"><div class="wrap">Trusted on projects for <strong>US Embassy Abuja &amp; Lagos</strong> · <strong>USAID</strong> · <strong>ICRC</strong> · <strong>Clinton Health Access</strong> · <strong>CDC</strong></div></div>
+  <section class="services"><div class="wrap">
+    <h2>What we do</h2><div class="rule"></div>
+    <div class="grid">
+      <article class="card"><h3>Turnkey Projects</h3><p>Design, build and manage, from first drawing to day-to-day running.</p></article>
+      <article class="card"><h3>Facility Management</h3><p>Maintenance and make-ready for offices and residences, including janitorial, housekeeping and fumigation.</p></article>
+      <article class="card"><h3>Security Upgrades</h3><p>CCTV, access controls, burglary and fire alarm systems.</p></article>
+      <article class="card"><h3>Construction &amp; Renovation</h3><p>Remodelling, alteration, metal works and joinery.</p></article>
+      <article class="card"><h3>Mechanical, Electrical &amp; HVAC</h3><p>Installation and maintenance of plumbing, electrical, air-conditioning and generators.</p></article>
+      <article class="card"><h3>Specialist Maintenance</h3><p>Appliances, swimming pools and the supply of chemical purifiers.</p></article>
+    </div>
+  </div></section>
+</main>
+</body>
+</html>

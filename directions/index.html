@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chibethpee: Compare Directions</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; background: #eceae4; color: #1c1c1c; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; } h2 { font-size: 1rem; margin: 32px 0 12px; color: #5e5a55; text-transform: uppercase; letter-spacing: .08em; }
+  .row { display: flex; gap: 24px; overflow-x: auto; padding-bottom: 8px; }
+  figure { margin: 0; flex: none; }
+  figcaption { font-weight: 700; margin-bottom: 8px; } figcaption a { font-weight: 400; font-size: .85rem; margin-left: 8px; color: #A33A2E; }
+  figcaption small { display: block; font-weight: 400; color: #5e5a55; max-width: 460px; }
+  .desk { width: 461px; height: 640px; overflow: hidden; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.15); }
+  .desk iframe { width: 1280px; height: 1778px; border: 0; transform: scale(.36); transform-origin: 0 0; }
+  .mob iframe { width: 375px; height: 760px; border: 0; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.15); border-radius: 12px; }
+</style>
+</head>
+<body>
+<h1>Chibethpee: three directions</h1>
+<p>Same palette and copy, three personalities. Desktop row is scaled to 36%. Mobile row is at real 375px width. Open each one full size with the links.</p>
+
+<h2>Desktop (1280px)</h2>
+<div class="row">
+  <figure><figcaption>A · Corporate &amp; Trustworthy <a href="a-corporate.html" target="_blank">open</a><small>Libre Baskerville + Source Sans 3. Navy dominant, red for CTAs and rules. Services grid.</small></figcaption><div class="desk"><iframe src="a-corporate.html" title="Direction A desktop" tabindex="-1"></iframe></div></figure>
+  <figure><figcaption>B · Bold &amp; Modern <a href="b-bold.html" target="_blank">open</a><small>Archivo (wide, black) + Inter. Red dominant, navy stat panel. Client list.</small></figcaption><div class="desk"><iframe src="b-bold.html" title="Direction B desktop" tabindex="-1"></iframe></div></figure>
+  <figure><figcaption>C · Warm &amp; Approachable <a href="c-warm.html" target="_blank">open</a><small>Fraunces + Nunito Sans. Cream dominant, paper-green tints, red accents. Founder story.</small></figcaption><div class="desk"><iframe src="c-warm.html" title="Direction C desktop" tabindex="-1"></iframe></div></figure>
+</div>
+
+<h2>Mobile (375px)</h2>
+<div class="row mob">
+  <figure><figcaption>A</figcaption><iframe src="a-corporate.html" title="Direction A mobile"></iframe></figure>
+  <figure><figcaption>B</figcaption><iframe src="b-bold.html" title="Direction B mobile"></iframe></figure>
+  <figure><figcaption>C</figcaption><iframe src="c-warm.html" title="Direction C mobile"></iframe></figure>
+</div>
+</body>
+</html>

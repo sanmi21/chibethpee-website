@@ -1,0 +1,22 @@
+{
+  "name": "chibethpee-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "astro build && node --env-file-if-exists=.env.deploy scripts/deploy.mjs",
+    "deploy:check": "node --env-file-if-exists=.env.deploy scripts/deploy.mjs --check",
+    "logo": "node tools/logo/build.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "astro": "^5.18.2"
+  },
+  "devDependencies": {
+    "basic-ftp": "^6.2.6"
+  }
+}

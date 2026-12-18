@@ -1,0 +1,62 @@
+---
+import { record } from '../data/site';
+---
+<section class="section record" id="record" aria-labelledby="record-title">
+  <div class="wrap layout">
+    <div class="side">
+      <div class="section-head" data-reveal>
+        <p class="label"><b>03</b> Track record</p>
+        <h2 id="record-title" class="display">Who we've worked for</h2>
+      </div>
+      <p class="note" data-reveal>* Under our founder, as General Manager of Ambinab Nig Ltd.</p>
+    </div>
+
+    <table class="ledger">
+      <caption class="visually-hidden">Clients, work, location and dates</caption>
+      <thead>
+        <tr><th scope="col">Client</th><th scope="col">Work</th><th scope="col">Where</th><th scope="col">When</th></tr>
+      </thead>
+      <tbody>
+        {record.map((r, i) => (
+          <tr data-reveal style={`--i:${Math.min(i, 6)}`}>
+            <th scope="row">{r.client}</th>
+            <td>{r.work}</td>
+            <td class="where">{r.where}</td>
+            <td class="when">{r.when ? `${r.when}${r.legacy ? '*' : ''}` : '—'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  .record { border-top: 1px solid var(--border); }
+  .layout { display: grid; gap: var(--s5); }
+  .note { font-size: var(--step--1); color: var(--text-muted); max-width: 30ch; }
+  .section-head { margin-bottom: var(--s3); }
+  .ledger { width: 100%; border-collapse: collapse; font-size: .97rem; }
+  thead th { font: 500 var(--step--1)/1 var(--font-mono); color: var(--text-muted); text-align: left; padding: 0 var(--s2) var(--s2) 0; border-bottom: 1px solid var(--text); }
+  tbody tr { border-bottom: 1px solid var(--border); transition: background-color var(--dur-micro) var(--ease); }
+  @media (hover: hover) { tbody tr:hover { background: var(--surface); } }
+  tbody th, tbody td { padding: var(--s2) var(--s2) var(--s2) 0; vertical-align: top; text-align: left; }
+  tbody th { font-weight: 600; width: 24%; }
+  td { color: var(--text-muted); }
+  .when { font-family: var(--font-mono); font-size: var(--step--1); white-space: nowrap; color: var(--text); padding-top: 19px; }
+  .where { white-space: nowrap; }
+
+  @media (min-width: 960px) {
+    .layout { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s7); }
+    .side { position: sticky; top: 112px; align-self: start; }
+  }
+  /* Small screens: each row becomes a stacked entry, not a squashed table */
+  @media (max-width: 700px) {
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 2px var(--s2); padding: var(--s2) 0; }
+    tbody th, tbody td { padding: 0; width: auto; }
+    tbody th { grid-column: 1; }
+    .when { grid-column: 2; grid-row: 1; padding-top: 3px; text-align: right; }
+    tbody td:not(.when) { grid-column: 1 / -1; }
+    .where { font-size: var(--step--1); }
+  }
+</style>

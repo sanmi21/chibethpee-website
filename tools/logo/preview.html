@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Logo: original vs redraw</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 32px; background: #eceae4; color: #1c1c1c; }
+  h2 { font-size: .85rem; text-transform: uppercase; letter-spacing: .1em; color: #5e5a55; margin: 32px 0 10px; }
+  .tile { padding: 32px; border-radius: 10px; display: flex; align-items: center; gap: 40px; flex-wrap: wrap; }
+  .light { background: #fff; } .cream { background: #F7F0DC; } .navy { background: #1F3349; } .green { background: #E6F0C8; }
+  img.big { width: min(100%, 760px); height: auto; }
+</style></head>
+<body>
+<h2>Original (cropped from letterhead photo)</h2>
+<div class="tile green"><img class="big" src="logo-letterhead.png" alt="Original logo crop"></div>
+<h2>Redraw: full lockup on white</h2>
+<div class="tile light"><img class="big" src="../../public/assets/img/logo.svg" alt="Redrawn logo"></div>
+<h2>Header size (48px tall): simple variant, on white and cream</h2>
+<div class="tile light"><img src="../../public/assets/img/logo-simple.svg" alt="" style="height:48px"><img src="../../public/assets/img/logo-mark.svg" alt="" style="height:48px"><img src="../../public/assets/img/favicon.svg" alt="" style="height:32px"><img src="../../public/assets/img/favicon.svg" alt="" style="height:16px"></div>
+<div class="tile cream"><img src="../../public/assets/img/logo-simple.svg" alt="" style="height:48px"></div>
+<h2>Reversed, for navy backgrounds (footer)</h2>
+<div class="tile navy"><img class="big" src="../../public/assets/img/logo-reversed.svg" alt="Reversed logo"></div>
+<h2>Mark only (favicon / social)</h2>
+<div class="tile light"><img src="../../public/assets/img/logo-mark.svg" alt="" style="height:160px"></div>
+</body></html>

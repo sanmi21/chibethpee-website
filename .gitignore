@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.env.deploy
+tools/logo/node_modules/
+
+# Original company files (profile .docx, letterhead photos): keep out of the repo
+source-assets/

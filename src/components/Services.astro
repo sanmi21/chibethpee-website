@@ -1,0 +1,40 @@
+---
+import { services } from '../data/site';
+---
+<section class="section services" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="head">
+      <div class="section-head" data-reveal>
+        <p class="label"><b>04</b> Services</p>
+        <h2 id="services-title" class="display">What we take on</h2>
+      </div>
+      <p class="intro" data-reveal>Offices and residences, from one repair to a full build.</p>
+    </div>
+    <ol class="index">
+      {services.map((s, i) => (
+        <li data-glow data-reveal style={`--i:${i % 3}`}>
+          <span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="display">{s.group}</h3>
+          <p>{s.items.join(' · ')}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .services { border-top: 1px solid var(--border); }
+  .head { display: grid; gap: var(--s3); margin-bottom: var(--s6); }
+  .head .section-head { margin-bottom: 0; }
+  .intro { color: var(--text-muted); max-width: 36ch; font-size: var(--step-1); line-height: 1.45; }
+  @media (min-width: 960px) { .head { grid-template-columns: 1fr 1fr; align-items: end; } }
+
+  .index { list-style: none; padding: 0; display: grid; border-top: 1px solid var(--text); }
+  @media (min-width: 700px) { .index { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .index { grid-template-columns: repeat(3, 1fr); } }
+  .index li { padding: var(--s3) var(--s3) var(--s4) 0; border-bottom: 1px solid var(--border); display: grid; gap: var(--s1); align-content: start; }
+  @media (min-width: 700px) { .index li { padding-left: var(--s3); border-right: 1px solid var(--border); } }
+  .n { font: 500 var(--step--1)/1 var(--font-mono); color: var(--accent); }
+  h3 { font-size: var(--step-2); margin-top: var(--s2); }
+  .index p { color: var(--text-muted); }
+</style>

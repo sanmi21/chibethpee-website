@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction B: Bold &amp; Modern</title>
+<link rel="icon" href="../public/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../src/styles/tokens.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --font-display: "Archivo", system-ui, sans-serif; --font-body: "Inter", system-ui, sans-serif; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: var(--font-body); color: var(--color-text); background: #fff; line-height: 1.6; }
+  .wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--space-4); }
+  header { background: var(--color-cream); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; padding-block: var(--space-3); gap: var(--space-3); flex-wrap: wrap; }
+  header img { height: 56px; width: auto; }
+  nav ul { display: flex; gap: var(--space-4); list-style: none; padding: 0; flex-wrap: wrap; }
+  nav a { font-family: var(--font-display); font-weight: 700; font-stretch: 110%; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; color: var(--color-secondary); text-decoration: none; }
+  nav a:hover { color: var(--color-primary); }
+  .hero { display: grid; grid-template-columns: 1fr; }
+  @media (min-width: 860px) { .hero { grid-template-columns: 3fr 2fr; } }
+  .hero-main { background: var(--color-primary); color: #fff; padding: var(--space-6) var(--space-4); }
+  .hero-main h1 { font-family: var(--font-display); font-weight: 900; font-stretch: 115%; text-transform: uppercase; line-height: .98; font-size: clamp(2.4rem, 6vw, 4.5rem); letter-spacing: -.01em; max-width: 12ch; }
+  .hero-main p { margin-top: var(--space-4); max-width: 48ch; color: var(--color-cream); }
+  .btn { display: inline-block; margin-top: var(--space-5); background: var(--color-cream); color: var(--color-primary-dark); font-family: var(--font-display); font-weight: 800; text-transform: uppercase; letter-spacing: .05em; padding: 1rem 1.75rem; text-decoration: none; }
+  .btn:hover { background: #fff; }
+  .hero-stats { background: var(--color-secondary); color: var(--color-cream); padding: var(--space-6) var(--space-4); display: grid; gap: var(--space-4); align-content: center; }
+  .stat b { display: block; font-family: var(--font-display); font-weight: 900; font-size: 2.75rem; line-height: 1; color: var(--color-primary-on-dark); }
+  .stat span { font-size: .95rem; }
+  section.clients { padding: var(--space-6) 0; }
+  h2 { font-family: var(--font-display); font-weight: 900; font-stretch: 115%; text-transform: uppercase; color: var(--color-secondary); font-size: clamp(1.8rem, 4vw, 2.75rem); line-height: 1; }
+  h2 em { font-style: normal; color: var(--color-primary); }
+  ul.list { list-style: none; padding: 0; margin-top: var(--space-5); border-top: 2px solid var(--color-secondary); }
+  ul.list li { display: flex; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); }
+  ul.list strong { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; color: var(--color-secondary); }
+  ul.list span { color: var(--color-text-muted); }
+  :focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <img src="../public/assets/img/logo-simple.svg" alt="Chibethpee Integrated Resources (Nig.) Limited">
+  <nav aria-label="Main"><ul><li><a href="#">Home</a></li><li><a href="#">About</a></li><li><a href="#">Services</a></li><li><a href="#">Contact</a></li></ul></nav>
+</div></header>
+<main>
+  <section class="hero">
+    <div class="hero-main">
+      <h1>Built, secured &amp; maintained.</h1>
+      <p>Facility management, construction works, security and surveillance installation, and infrastructure maintenance for corporate, governmental and non-governmental organisations, and for individuals.</p>
+      <a class="btn" href="#">Request a quote</a>
+    </div>
+    <aside class="hero-stats" aria-label="At a glance">
+      <div class="stat"><b>17+</b><span>years of embassy facility work behind our founding</span></div>
+      <div class="stat"><b>10+</b><span>of our trained staff now serve on the US Embassy's Facility Maintenance team</span></div>
+      <div class="stat"><b>3</b><span>countries: Nigeria, Benin Republic and Ghana</span></div>
+    </aside>
+  </section>
+  <section class="clients"><div class="wrap">
+    <h2>Where we've <em>worked</em></h2>
+    <ul class="list">
+      <li><strong>United States Embassy</strong><span>Abuja &amp; Lagos, plus Cotonou and Accra upgrades</span></li>
+      <li><strong>USAID</strong><span>Facility managers, 26 Agadez Street, Wuse 2, Abuja</span></li>
+      <li><strong>International Committee of the Red Cross</strong><span>Abuja</span></li>
+      <li><strong>Clinton Health Access / Clinton Foundation</strong><span>Abuja, Kano, Port Harcourt</span></li>
+      <li><strong>Centre for Disease Control (CDC)</strong><span>Abuja main office</span></li>
+      <li><strong>Nigeria Infrastructure Advisory Facility</strong><span>UKAID consultants</span></li>
+    </ul>
+  </div></section>
+</main>
+</body>
+</html>

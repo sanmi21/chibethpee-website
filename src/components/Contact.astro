@@ -1,0 +1,50 @@
+---
+import { company, offices, quoteHref } from '../data/site';
+const year = new Date().getFullYear();
+---
+<section class="contact ink" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="layout">
+      <div class="ask" data-reveal>
+        <p class="label"><b>06</b> Contact</p>
+        <h2 id="contact-title" class="display">Send us the site and the scope. We'll quote.</h2>
+        <a class="btn" href={quoteHref}>
+          Request a quotation
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <p class="mail"><a class="textlink" href={`mailto:${company.email}`}>{company.email}</a></p>
+      </div>
+      <div class="offices">
+        {offices.map((o, i) => (
+          <div class="office" data-reveal style={`--i:${i + 1}`}>
+            <h3 class="label">{o.city}</h3>
+            <address>{o.lines.map((l) => <>{l}<br /></>)}</address>
+            <a class="textlink tel" href={`tel:${o.tel}`}>{o.phone}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+    <footer class="foot">
+      <img src="/assets/img/logo-simple-reversed.svg" alt={company.name} width="858" height="146" loading="lazy" />
+      <p>© {year} {company.name}</p>
+    </footer>
+  </div>
+</section>
+
+<style>
+  .contact { background: var(--ink-bg); color: var(--ink-text); padding-top: var(--section); }
+  .layout { display: grid; gap: var(--s6); padding-bottom: var(--section); }
+  @media (min-width: 960px) { .layout { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s7); align-items: end; } }
+  h2 { font-size: var(--step-5); margin: var(--s3) 0 var(--s5); max-width: 16ch; }
+  .mail { margin-top: var(--s3); color: var(--ink-muted); }
+  .textlink { text-decoration-color: var(--ink-border); }
+  .textlink:hover { text-decoration-color: currentColor; }
+  .offices { display: grid; gap: var(--s4); }
+  @media (min-width: 560px) and (max-width: 959px) { .offices { grid-template-columns: 1fr 1fr; } }
+  .office { border-top: 1px solid var(--ink-border); padding-top: var(--s2); }
+  .office h3 { color: var(--ink-accent); margin-bottom: var(--s1); }
+  address { font-style: normal; color: var(--ink-muted); margin-bottom: var(--s1); }
+  .tel { font-family: var(--font-mono); font-weight: 500; font-size: var(--step-1); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s2); padding-block: var(--s4); border-top: 1px solid var(--ink-border); font-size: var(--step--1); color: var(--ink-muted); }
+  .foot img { height: 36px; width: auto; }
+</style>

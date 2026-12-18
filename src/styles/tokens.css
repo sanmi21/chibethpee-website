@@ -1,0 +1,54 @@
+/* Chibethpee: design tokens (single source).
+   Direction: "Site file". The page reads like a contractor's handover file.
+   Paper-neutral, ink-navy text, one brick-red accent from the CB banner.
+   Contrast notes in /brand.md and /UNSLOP.md. */
+
+:root {
+  /* ── Colour ─────────────────────────────────────────── */
+  --bg: #F6F4EF;            /* paper */
+  --surface: #FFFFFF;
+  --border: #E2DDD2;        /* 1px hairlines */
+  --border-strong: #8C8577; /* 3.33:1, for UI boundaries only */
+  --text: #14202D;          /* ink: 14.99:1 on paper */
+  --text-muted: #5A6270;    /* 5.59:1 on paper, 6.15:1 on white */
+  --accent: #A33A2E;        /* brick red, from the CB banner: 5.97:1 on paper */
+  --accent-hover: #8A2F25;  /* white on it: 8.35:1 */
+  --accent-contrast: #FFFFFF;
+  /* the one dark section (contact) */
+  --ink-bg: #1F3349;        /* brand navy */
+  --ink-text: #F3EFE6;      /* 11.24:1 */
+  --ink-muted: #AEB8C6;     /* 6.43:1 */
+  --ink-accent: #EE9A8E;    /* red as text on navy: 5.93:1 */
+  --ink-border: rgba(243, 239, 230, .16);
+
+  /* ── Type ───────────────────────────────────────────── */
+  --font-display: "Archivo Variable", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  /* 1.25 (major third) scale on a 17px base; top steps are fluid */
+  --step--1: 0.85rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.328rem;
+  --step-2: 1.66rem;
+  --step-3: clamp(1.75rem, 1.4rem + 1.4vw, 2.075rem);
+  --step-4: clamp(2rem, 1.5rem + 2vw, 2.594rem);
+  --step-5: clamp(2.35rem, 1.6rem + 3.2vw, 3.242rem);
+  --step-6: clamp(2.6rem, 1.5rem + 4.6vw, 4.053rem);
+  --display-stretch: 82%;   /* Archivo width axis: semi-condensed */
+  --measure: 64ch;
+
+  /* ── Space: 8px grid ─────────────────────────────────── */
+  --s-1: 4px; --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px;
+  --s5: 48px; --s6: 64px; --s7: 96px; --s8: 128px;
+  --section: clamp(var(--s6), 10vw, var(--s8));
+  --gutter: clamp(var(--s2), 4vw, var(--s5));
+  --max: 1200px;
+  --radius: 2px;
+
+  /* ── Motion ─────────────────────────────────────────── */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-micro: 150ms;
+  --dur-ui: 250ms;
+  --dur-reveal: 550ms;
+  --stagger: 70ms;
+}

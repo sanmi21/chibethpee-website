@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction C: Warm &amp; Approachable</title>
+<link rel="icon" href="../public/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../src/styles/tokens.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --font-display: "Fraunces", Georgia, serif; --font-body: "Nunito Sans", system-ui, sans-serif; --radius: 18px; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: var(--font-body); color: var(--color-text); background: var(--color-cream); line-height: 1.65; font-size: 1.0625rem; }
+  .wrap { max-width: var(--max-width); margin: 0 auto; padding: 0 var(--space-4); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; padding-block: var(--space-4); gap: var(--space-3); flex-wrap: wrap; }
+  header img { height: 56px; width: auto; }
+  nav ul { display: flex; gap: var(--space-2); list-style: none; padding: 0; flex-wrap: wrap; }
+  nav a { color: var(--color-secondary); text-decoration: none; font-weight: 700; padding: .4rem .9rem; border-radius: 999px; }
+  nav a:hover { background: var(--color-paper-green); }
+  nav a.cta { background: var(--color-primary); color: #fff; }
+  .hero { padding: var(--space-5) 0 var(--space-6); }
+  .hero .wrap { display: grid; gap: var(--space-5); align-items: center; }
+  @media (min-width: 860px) { .hero .wrap { grid-template-columns: 1.1fr 1fr; } }
+  .hero h1 { font-family: var(--font-display); font-weight: 700; color: var(--color-secondary); font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.1; }
+  .hero h1 span { color: var(--color-primary); }
+  .hero p { margin-top: var(--space-4); color: var(--color-text-muted); max-width: 52ch; }
+  .btn { display: inline-block; margin-top: var(--space-5); background: var(--color-primary); color: #fff; padding: .9rem 1.6rem; border-radius: 999px; font-weight: 700; text-decoration: none; }
+  .btn:hover { background: var(--color-primary-dark); }
+  .photo { aspect-ratio: 4/3; border-radius: var(--radius); background: var(--color-paper-green); display: grid; place-items: center; color: var(--color-secondary); font-weight: 700; text-align: center; padding: var(--space-4); border: 2px dashed #b9c98e; }
+  section.story { background: #fff; padding: var(--space-6) 0; border-radius: 32px 32px 0 0; }
+  .story .wrap { display: grid; gap: var(--space-5); }
+  @media (min-width: 860px) { .story .wrap { grid-template-columns: 1fr 1fr; } }
+  h2 { font-family: var(--font-display); color: var(--color-secondary); font-size: clamp(1.7rem, 3.5vw, 2.4rem); line-height: 1.15; }
+  .story p + p { margin-top: var(--space-3); }
+  .pill-list { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); list-style: none; padding: 0; }
+  .pill-list li { background: var(--color-paper-green); color: var(--color-secondary); padding: .4rem .9rem; border-radius: 999px; font-weight: 600; font-size: .95rem; }
+  :focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <img src="../public/assets/img/logo-simple.svg" alt="Chibethpee Integrated Resources (Nig.) Limited">
+  <nav aria-label="Main"><ul><li><a href="#">Home</a></li><li><a href="#">About</a></li><li><a href="#">Services</a></li><li><a class="cta" href="#">Contact</a></li></ul></nav>
+</div></header>
+<main>
+  <section class="hero"><div class="wrap">
+    <div>
+      <h1>We look after your buildings, <span>so you can get on with your work.</span></h1>
+      <p>Chibethpee Integrated Resources is a firm of professionals delivering facility management, construction, security installation and maintenance across Lagos and Abuja, with high safety and security standards on every job.</p>
+      <a class="btn" href="#">Talk to our team</a>
+    </div>
+    <div class="photo" role="img" aria-label="Placeholder for project photo">TODO: project or team photo</div>
+  </div></section>
+  <section class="story"><div class="wrap">
+    <h2>Grown out of seventeen years of embassy work.</h2>
+    <div>
+      <p>Our founder spent more than seventeen years as General Manager of Ambinab Nig Ltd, running maintenance and security projects for the US Embassy and USAID in Lagos and Abuja. Chibethpee was born from that experience.</p>
+      <p>We train our people well: more than ten of our staff have gone on to join the US Embassy's Facility Maintenance section, on its electrical, mechanical, plumbing and air-conditioning teams.</p>
+      <ul class="pill-list"><li>US Embassy</li><li>USAID</li><li>ICRC</li><li>Clinton Health Access</li><li>CDC</li></ul>
+    </div>
+  </div></section>
+</main>
+</body>
+</html>
