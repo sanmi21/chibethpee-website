@@ -1,110 +1,294 @@
 ---
-import { facts, heroSpots, quoteHref, offices } from '../data/site';
-const lines = ['Facility maintenance,', 'construction and CCTV', 'in Lagos and Abuja.'];
+import { quoteHref, offices } from '../data/site';
+const headline = 'Facility maintenance, construction and CCTV in Lagos and Abuja.';
+// Two sentences: each gets its own line on larger screens (like Mercury), and they flow together on phones
+const sentences = ['Upkeep, repairs and security from one contractor.', 'Past clients include the US Embassy, USAID and ICRC.'];
 const abuja = offices[0];
+
+// Hero slideshow. Each slide drifts slowly (zoom + pan) in its own direction, so the motion never repeats exactly.
+//  pos / posMobile: which part of the photo stays in view on wide vs. tall screens
+//  tx / ty: where the slow drift travels to
+const slides = [
+  {
+    srcset: '/assets/media/hero-cctv-1000.webp 1000w, /assets/media/hero-cctv.webp 1600w, /assets/media/hero-cctv-2560.webp 2512w',
+    src: '/assets/media/hero-cctv.webp', w: 1600, h: 918,
+    alt: 'A steel CCTV cross-arm with two bullet cameras and a copper lightning arrestor, assembled on site before installation.',
+    pos: '50% 45%', posMobile: '88% 50%', tx: '-1.6%', ty: '-0.8%',
+  },
+  {
+    srcset: '/assets/media/hero-control-1000.webp 1000w, /assets/media/hero-control.webp 1600w, /assets/media/hero-control-2400.webp 2400w',
+    src: '/assets/media/hero-control.webp', w: 1600, h: 1152,
+    alt: 'A security office wall of three monitors showing grids of live CCTV camera feeds.',
+    pos: '50% 42%', posMobile: '42% 45%', tx: '1.4%', ty: '1%',
+  },
+];
 ---
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="wrap grid">
-    <div class="copy">
-      <p class="label"><b>01</b> Facility contractor · Lagos · Abuja</p>
-      <h1 id="hero-title" class="display">
-        {lines.map((l, i) => <><span class="line"><span style={`--i:${i}`}>{l}</span></span>{' '}</>)}
-      </h1>
-      <p class="sub">Upkeep, repairs and security from one contractor. Past clients include the US Embassy, USAID and ICRC.</p>
-      <div class="cta">
-        <a class="btn" href={quoteHref}>
-          Request a quotation
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <p class="call">or call <a class="textlink" href={`tel:${abuja.tel}`}>{abuja.phone}</a></p>
-      </div>
-      <dl class="facts">
-        {facts.map((f) => (
-          <div>
-            <dt>{f.label}</dt>
-            <dd><b data-count={f.n} data-suffix={f.suffix}>{f.n}{f.suffix}</b></dd>
-          </div>
-        ))}
-      </dl>
+  <div class="stage ink">
+    <!-- Background slideshow: slow crossfades with a gentle drift on each photo; a dark tint keeps the text readable -->
+    <div class="slides" data-slides>
+      {slides.map((s, i) => (
+        <picture class={`slide${i === 0 ? ' is-active' : ''}`} data-slide style={`--pos:${s.pos};--pos-m:${s.posMobile};--tx:${s.tx};--ty:${s.ty}`}>
+          <source type="image/webp" srcset={s.srcset} sizes="100vw" />
+          <img src={s.src} width={s.w} height={s.h} alt={s.alt} decoding="async"
+               loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'low'} />
+        </picture>
+      ))}
     </div>
 
-    <figure class="shot" data-spots>
-      <div class="frame">
-        <img src="/assets/media/team-assembling-pole.webp" width="768" height="1024" fetchpriority="high" decoding="async"
-             alt="On site: a Chibethpee supervisor steadies a steel camera cross-arm on the grass while a technician fits a CCTV camera. A copper lightning arrestor is attached." />
-        {heroSpots.map((s, i) => (
-          <span class="spot" style={`--x:${s.x}%;--y:${s.y}%`} data-spot={i} aria-hidden="true">{i + 1}</span>
+    <!-- Facts line: a small preview of what's below; tapping it scrolls to About us -->
+    <a class="teaser" href="#about" data-teaser aria-label="14 services, 7 client organisations, Lagos and Abuja. Go to Who we are.">
+      <span><b>14</b> services</span>
+      <i aria-hidden="true">·</i>
+      <span><b>7</b> <span class="full">client organisations</span><span class="short">clients</span></span>
+      <i aria-hidden="true">·</i>
+      <span>Lagos &amp; Abuja</span>
+      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5"/></svg>
+    </a>
+
+    <!-- Slideshow controls: progress lines (click to jump) and pause/play -->
+    <div class="slide-ui" data-slide-ui>
+      <div class="ticks">
+        {slides.map((_, i) => (
+          <button type="button" class={`tick${i === 0 ? ' is-active' : ''}`} data-tick={i} aria-label={`Show photo ${i + 1} of ${slides.length}`} aria-current={i === 0 ? 'true' : undefined}><span></span></button>
         ))}
       </div>
-      <figcaption>
-        <ol class="legend">
-          {heroSpots.map((s, i) => <li data-spot={i}><span aria-hidden="true">{i + 1}</span>{s.label}</li>)}
-        </ol>
-      </figcaption>
-    </figure>
+      <button type="button" class="play-toggle" data-play-toggle aria-label="Pause slideshow" data-state="playing">
+        <svg class="i-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="2.6" height="10" rx=".8" fill="currentColor"/><rect x="7.4" y="1" width="2.6" height="10" rx=".8" fill="currentColor"/></svg>
+        <svg class="i-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.4v9.2L10.4 6z" fill="currentColor"/></svg>
+      </button>
+    </div>
+
+    <div class="wrap">
+      <div class="copy">
+        <!-- Free-flowing text; the browser balances the line lengths so the block stays neat at any width -->
+        <div class="block">
+          <h1 id="hero-title">{headline}</h1>
+          <p class="sub">{sentences.map((s) => <><span>{s}</span>{' '}</>)}</p>
+        </div>
+        <div class="cta">
+          <a class="btn" href={quoteHref}>
+            Request a quotation
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-glass" href={`tel:${abuja.tel}`}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+            Call {abuja.phone}
+          </a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
 <style>
-  .hero { padding-block: var(--s5) var(--section); }
-  .grid { display: grid; gap: var(--s6); align-items: start; }
-  @media (min-width: 960px) { .grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s7); padding-top: var(--s4); } }
-
-  h1 { font-size: var(--step-6); margin: var(--s3) 0 var(--s4); }
-  @media (min-width: 960px) { h1 { font-size: min(3.55rem, 4.5vw); } .line { white-space: nowrap; } }
-  .line { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
-  .line > span { display: inline-block; }
-  .sub { font-size: var(--step-1); line-height: 1.45; color: var(--text-muted); max-width: 34ch; }
-  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin-top: var(--s5); }
-  .call { color: var(--text-muted); }
-  .call a { color: var(--text); }
-
-  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--s7); border-top: 1px solid var(--text); }
-  .facts > div { display: flex; flex-direction: column; gap: var(--s1); padding: var(--s2) var(--s2) 0 0; }
-  .facts dd { order: -1; }
-  .facts > div + div { border-left: 1px solid var(--border); padding-left: var(--s2); }
-  .facts b { font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: 760; font-size: var(--step-5); line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-  .facts dt { font-size: var(--step--1); color: var(--text-muted); line-height: 1.4; max-width: 22ch; }
-
-  .shot { margin: 0; }
-  .frame { position: relative; border: 1px solid var(--border); background: var(--surface); padding: var(--s1); }
-  .frame img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
-  .spot {
-    position: absolute; left: calc(var(--x) - 14px); top: calc(var(--y) - 14px); width: 28px; height: 28px; border-radius: 50%;
-    display: grid; place-items: center; font: 500 .8rem/1 var(--font-mono);
-    background: var(--accent); color: var(--accent-contrast); box-shadow: 0 0 0 3px rgba(255,255,255,.85);
-    transition: transform var(--dur-ui) var(--ease);
+  /* ── Stage: photo background + headline ─────────────────── */
+  .stage {
+    position: relative; isolation: isolate; overflow: hidden;
+    /* Fill the whole screen. svh = the visible height on phones (excludes the browser's address bar);
+       the vh line is a fallback for older browsers. 560px floor keeps the text from cramping on short screens. */
+    min-height: max(560px, 100vh); min-height: max(560px, 100svh);
+    display: flex; align-items: center;
+    background: var(--ink-bg); color: var(--ink-text);
   }
-  .spot.is-hot { transform: scale(1.25); }
-  .legend { list-style: none; padding: 0; margin-top: var(--s2); display: grid; gap: var(--s1); font-size: var(--step--1); color: var(--text-muted); }
-  .legend li { display: flex; gap: var(--s1); align-items: baseline; transition: color var(--dur-micro) var(--ease); cursor: default; }
-  .legend li span { font-family: var(--font-mono); color: var(--accent); min-width: 1.4em; }
-  .legend li.is-hot { color: var(--text); }
+  .stage .wrap { width: 100%; }
+  /* Room for the fixed nav, plus a soft top shade so the nav stays readable over the photo */
+  .stage { padding-top: 76px; }
+  .stage::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 180px; z-index: -1; background: linear-gradient(to bottom, rgba(14, 24, 36, .55), transparent); }
+  /* ── Slideshow ──────────────────────────────────────────────
+     Timings live here; the script reads --hold and --xfade.
+     The outgoing photo stays fully visible underneath while the next one dissolves in on top,
+     so there is never a dip to dark. Each photo keeps drifting through its own fade-out. */
+  .slides { --hold: 7000ms; --xfade: 1900ms; --soft: cubic-bezier(.45, 0, .25, 1); position: absolute; inset: 0; z-index: -2; }
+  .slide { position: absolute; inset: 0; opacity: 0; z-index: 0; transition: opacity var(--xfade) var(--soft); }
+  .slide img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos); transform-origin: 50% 50%; backface-visibility: hidden; }
+  .slide.is-active { opacity: 1; z-index: 2; }
+  .slide.is-prev { opacity: 1; z-index: 1; transition: none; }
+  @media (max-width: 959px) { .slide img { object-position: var(--pos-m); } }
+  @media (prefers-reduced-motion: no-preference) {
+    /* Drift lasts the whole time a photo is on screen: its hold plus its fade-out */
+    .slides.is-running .slide:is(.is-active, .is-prev) img { animation: drift calc(var(--hold) + var(--xfade)) cubic-bezier(.37, 0, .63, 1) both; will-change: transform; }
+    .slides.is-paused .slide:is(.is-active, .is-prev) img { animation-play-state: paused; }
+    .slides { animation: slides-in 1.2s var(--soft) both; }
+  }
+  @keyframes drift { from { transform: scale(1.02) translate3d(0, 0, 0); } to { transform: scale(1.1) translate3d(var(--tx), var(--ty), 0); } }
+  @keyframes slides-in { from { opacity: 0; } to { opacity: 1; } }
+
+  /* Facts line, bottom centre */
+  .teaser {
+    position: absolute; z-index: 3; left: 0; right: 0; bottom: var(--s3); margin-inline: auto; width: max-content; max-width: calc(100% - 2 * var(--gutter));
+    display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 6px;
+    font: 500 var(--step--1)/1 var(--font-mono); letter-spacing: .02em; color: var(--ink-muted); text-decoration: none; white-space: nowrap;
+    text-shadow: 0 1px 10px rgba(10, 16, 24, .7), 0 0 2px rgba(10, 16, 24, .5); /* stays legible over bright parts of either photo */
+    transition: opacity .6s var(--soft, ease), color .3s cubic-bezier(0, 0, .2, 1);
+  }
+  .teaser b { color: #fff; font-weight: 500; }
+  .teaser i { font-style: normal; opacity: .55; }
+  .teaser svg { flex: none; color: #fff; margin-left: 2px; }
+  .teaser:hover { color: #fff; }
+  .teaser:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
+  .teaser .short { display: none; }
+  .teaser.is-hidden { opacity: 0; pointer-events: none; }
+  @media (max-width: 600px) {
+    .teaser { bottom: calc(var(--s3) + 44px); }   /* sits above the slideshow controls */
+    .teaser .full { display: none; }
+    .teaser .short { display: inline; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* "backwards" = hold the start state only during the delay, then let go, so the scroll fade-out can take over */
+    .teaser { animation: teaser-in .9s cubic-bezier(.45, 0, .25, 1) backwards; animation-delay: .9s; }
+    .teaser svg { animation: nudge 2.6s cubic-bezier(.45, 0, .55, 1) infinite; animation-delay: 2s; }
+  }
+  @keyframes teaser-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes nudge { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(3px); } }
+
+  /* Controls: thin progress lines + pause, bottom right, frosted glass */
+  .slide-ui { position: absolute; right: var(--gutter); bottom: var(--s3); z-index: 3; display: flex; align-items: center; gap: var(--s2); }
+  .ticks { display: flex; gap: 6px; }
+  .tick { width: 34px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; align-items: center; }
+  .tick span { display: block; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .3); position: relative; overflow: hidden; }
+  .tick span::after { content: ""; position: absolute; inset: 0; background: #fff; transform-origin: left; transform: scaleX(0); }
+  .tick.is-active span::after { transform: scaleX(1); }
+  .tick.is-done span::after { transform: scaleX(1); opacity: .55; }
+  @media (prefers-reduced-motion: no-preference) {
+    .slides-running .tick.is-active span::after { animation: fill var(--hold, 7000ms) linear both; }
+    .slides-paused .tick.is-active span::after { animation-play-state: paused; }
+  }
+  @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .play-toggle { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: #fff; background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .28); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transition: background-color .3s cubic-bezier(0, 0, .2, 1); }
+  .play-toggle:hover { background: rgba(255, 255, 255, .22); }
+  .play-toggle .i-play, .play-toggle[data-state="paused"] .i-pause { display: none; }
+  .play-toggle[data-state="paused"] .i-play { display: block; }
+  .slide-ui :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  /* Dark tint: deepest in the middle behind the centred text, easing off toward the edges */
+  .stage::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: radial-gradient(ellipse 70% 65% at 50% 52%, rgba(14, 24, 36, .74) 0%, rgba(14, 24, 36, .6) 55%, rgba(14, 24, 36, .4) 100%);
+  }
+  .copy { max-width: 64rem; margin-inline: auto; padding-block: var(--s7); text-align: center; }
 
   @media (max-width: 959px) {
-    .hero { padding-top: var(--s4); }
-    .line, .line > span { display: inline; overflow: visible; }
-    .shot { max-width: 520px; }
-  }
-  @media (max-width: 520px) {
-    .facts { grid-template-columns: 1fr; border-top-width: 1px; }
-    .facts > div { display: grid; grid-template-columns: 4.5rem 1fr; align-items: center; gap: var(--s2); padding: var(--s2) 0; border-bottom: 1px solid var(--border); }
-    .facts > div + div { border-left: 0; padding-left: 0; }
-    .facts b { font-size: var(--step-4); }
-    .facts { margin-top: var(--s6); }
+    .stage { padding-top: 64px; }
+    .stage::after { background: rgba(14, 24, 36, .7); }
+    .copy { padding-block: var(--s6); }
   }
 
-  /* Motion: staggered headline, then the photo sharpens in. */
+  /* ── Copy ───────────────────────────────────────────────── */
+  /* Headline, in the spirit of Mercury: big but not heavy, tight leading, soft off-white,
+     and balanced line lengths so no line is left dangling. */
+  h1 {
+    font-family: var(--font-display); font-weight: 590; font-stretch: 94%;
+    /* min 2.15rem: small enough that "construction and CCTV" still fits one line on a 375px phone */
+    font-size: clamp(2.15rem, 1rem + 4.7vw, 4.9rem); line-height: .96; letter-spacing: -.032em;
+    color: #F1EEF4; max-width: 12.5em; margin: 0 auto var(--s4); text-wrap: balance;
+  }
+  /* Line under it: calmer body type, slightly softer colour; one sentence per line from 700px up */
+  .sub {
+    font-size: clamp(1.06rem, .92rem + .55vw, 1.32rem); line-height: 1.45; font-weight: 400; letter-spacing: .003em;
+    color: rgba(241, 238, 244, .84); max-width: 34em; margin-inline: auto; text-wrap: balance;
+  }
+  @media (min-width: 700px) { .sub span { display: block; } }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--s2); margin-top: var(--s5); }
+
+  /* ── Motion: headline rises line by line; the photo comes into focus ── */
   @media (prefers-reduced-motion: no-preference) {
-    .line > span { animation: rise var(--dur-reveal) var(--ease) both; animation-delay: calc(120ms + var(--i) * 90ms); }
-    @media (max-width: 959px) { .line > span { animation: none; } h1 { animation: fade var(--dur-reveal) var(--ease) both; animation-delay: 80ms; } }
-    .sub, .cta { animation: fade var(--dur-reveal) var(--ease) both; animation-delay: 420ms; }
-    .frame img { animation: focus 700ms var(--ease) both; animation-delay: 260ms; }
-    .spot { animation: pop var(--dur-ui) var(--ease) backwards; animation-delay: calc(900ms + var(--n, 0) * 80ms); }
-    .spot[data-spot="1"] { --n: 1; } .spot[data-spot="2"] { --n: 2; }
+    .block { animation: fade var(--dur-reveal) var(--ease) both; animation-delay: 80ms; }
+    .cta { animation: fade var(--dur-reveal) var(--ease) both; animation-delay: 420ms; }
   }
   @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
   @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   @keyframes focus { from { opacity: 0; transform: scale(1.04); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
-  @keyframes pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
 </style>
+
+<script>
+  // ── Facts line: fade away once the visitor starts scrolling ──
+  const teaser = document.querySelector<HTMLElement>('[data-teaser]');
+  if (teaser) {
+    const onScroll = () => teaser.classList.toggle('is-hidden', window.scrollY > 40);
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // ── Slideshow ──────────────────────────────────────────────
+  // Crossfade: the next photo fades in ON TOP of the current one (which stays fully visible),
+  // then the old one is quietly removed once it's covered. Timings come from CSS (--hold, --xfade).
+  const wrap = document.querySelector<HTMLElement>('[data-slides]');
+  const ui = document.querySelector<HTMLElement>('[data-slide-ui]');
+  if (wrap && ui) {
+    const slides = [...wrap.querySelectorAll<HTMLElement>('[data-slide]')];
+    const ticks = [...ui.querySelectorAll<HTMLButtonElement>('[data-tick]')];
+    const toggle = ui.querySelector<HTMLButtonElement>('[data-play-toggle]')!;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ms = (v: string) => parseFloat(v) * (v.trim().endsWith('ms') ? 1 : 1000);
+    const css = getComputedStyle(wrap);
+    const HOLD = ms(css.getPropertyValue('--hold') || '7000ms');
+    const XFADE = ms(css.getPropertyValue('--xfade') || '1900ms');
+
+    let current = 0;
+    let userPaused = false;
+    let onScreen = true;
+    let timer = 0;
+    let cleanup = 0;
+    let startedAt = 0;      // when the current hold began
+    let remaining = HOLD;   // time left in the hold when paused
+
+    const running = () => !reduced && !userPaused && onScreen && !document.hidden;
+
+    // restart a CSS animation on an element (used for the progress line)
+    const restart = (el: Element) => { el.classList.remove('is-active'); void (el as HTMLElement).offsetWidth; el.classList.add('is-active'); };
+
+    function show(next: number) {
+      if (next === current) return;
+      const prev = slides[current];
+      const incoming = slides[next];
+      // keep the outgoing photo visible underneath (and still drifting) while the next one fades in
+      slides.forEach((s) => s.classList.remove('is-prev'));
+      prev.classList.remove('is-active');
+      prev.classList.add('is-prev');
+      incoming.classList.remove('is-prev');
+      void incoming.offsetWidth; // let the browser register opacity 0 before fading in
+      incoming.classList.add('is-active');
+      clearTimeout(cleanup);
+      cleanup = window.setTimeout(() => prev.classList.remove('is-prev'), XFADE + 100);
+
+      ticks.forEach((t, i) => {
+        t.classList.toggle('is-done', i < next);
+        if (i === next) { restart(t); t.setAttribute('aria-current', 'true'); }
+        else { t.classList.remove('is-active'); t.removeAttribute('aria-current'); }
+      });
+      current = next;
+    }
+
+    function schedule(delay: number) {
+      clearTimeout(timer);
+      startedAt = performance.now() - (HOLD - delay);
+      timer = window.setTimeout(() => { show((current + 1) % slides.length); remaining = HOLD; schedule(HOLD); }, delay);
+    }
+
+    function sync() {
+      const on = running();
+      wrap.classList.toggle('is-running', !reduced);
+      wrap.classList.toggle('is-paused', !on);
+      ui.classList.toggle('slides-running', !reduced);
+      ui.classList.toggle('slides-paused', !on);
+      if (on) { schedule(remaining); }
+      else if (timer) { clearTimeout(timer); timer = 0; remaining = Math.max(400, HOLD - (performance.now() - startedAt)); }
+    }
+
+    ticks.forEach((t, i) => t.addEventListener('click', () => { show(i); remaining = HOLD; if (running()) schedule(HOLD); }));
+    toggle.addEventListener('click', () => {
+      userPaused = !userPaused;
+      toggle.dataset.state = userPaused ? 'paused' : 'playing';
+      toggle.setAttribute('aria-label', userPaused ? 'Play slideshow' : 'Pause slideshow');
+      sync();
+    });
+    document.addEventListener('visibilitychange', sync);
+    new IntersectionObserver((e) => { onScreen = e[0].isIntersecting; sync(); }, { threshold: 0.05 }).observe(wrap);
+
+    if (reduced) {
+      // No automatic motion: show the first photo; the lines still let people switch by hand
+      toggle.hidden = true;
+    }
+    sync();
+  }
+</script>

@@ -1,0 +1,30 @@
+---
+// 05 Beyond Nigeria: work outside the country, and working relationships at home
+import { reach } from '../data/site';
+---
+<section class="section reach" id="reach" aria-labelledby="reach-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <p class="label">Beyond Nigeria</p>
+      <h2 id="reach-title" class="display">Across borders, and at home</h2>
+      <p class="intro">Our capacity to deliver outside Nigeria saw us through US Embassy facility upgrades in two neighbouring countries.</p>
+    </div>
+    <ul class="cards">
+      {reach.map((r, i) => (
+        <li data-glow data-reveal style={`--i:${i}`}>
+          <h3 class="display">{r.place}</h3>
+          <p>{r.detail}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .reach { background: var(--bg-alt); border-top: 1px solid var(--border); }
+  .intro { color: var(--text-muted); font-size: var(--step-1); line-height: 1.45; max-width: 48ch; }
+  .cards { list-style: none; padding: 0; display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .cards li { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: var(--radius); padding: var(--s4) var(--s3); }
+  h3 { font-size: var(--step-3); margin-bottom: var(--s2); }
+  .cards p { color: var(--text-muted); }
+</style>

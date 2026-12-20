@@ -19,6 +19,7 @@ if (menuBtn && nav) {
   const set = (open: boolean) => {
     menuBtn.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('is-open', open);
+    header?.classList.toggle('menu-open', open);
     const t = menuBtn.querySelector('.menu-text');
     if (t) t.textContent = open ? 'Close' : 'Menu';
   };
@@ -84,18 +85,11 @@ if (!reduced) {
   counters.forEach((el) => { el.textContent = '0'; io.observe(el); });
 }
 
-/* ── Hero photo: link numbered spots and legend rows ─────── */
-const spotRoot = $('[data-spots]');
-if (spotRoot) {
-  const hot = (i: string | null) => $$('[data-spot]', spotRoot).forEach((el) => el.classList.toggle('is-hot', (el as HTMLElement).dataset.spot === i));
-  spotRoot.addEventListener('pointerover', (e) => hot((e.target as HTMLElement).closest<HTMLElement>('[data-spot]')?.dataset.spot ?? null));
-  spotRoot.addEventListener('pointerleave', () => hot(null));
-}
-
 /* ── Cursor-aware highlight ──────────────────────────────── */
 if (matchMedia('(hover: hover)').matches) {
   document.addEventListener('pointermove', (e) => {
-    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-glow]');
+    // buttons first (their highlight sits inside the pill), then highlighted cards
+    const el = (e.target as HTMLElement).closest<HTMLElement>('.btn, [data-glow]');
     if (!el) return;
     const r = el.getBoundingClientRect();
     el.style.setProperty('--mx', `${e.clientX - r.left}px`);

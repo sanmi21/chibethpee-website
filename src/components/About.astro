@@ -1,0 +1,52 @@
+---
+// Who we are: the profile's opening (origin + who we are), full width
+---
+<section class="section about" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <h2 id="about-title" class="display">Who we are</h2>
+    </div>
+
+    <p class="statement" data-reveal>
+      A privately owned firm of professionals delivering facility management across
+      construction works, security and surveillance installation, and machinery and
+      infrastructure maintenance.
+    </p>
+
+    <div class="row">
+      <div class="cell" data-reveal style="--i:0">
+        <h3 class="label">Our origin</h3>
+        <p>Chibethpee grew out of our founder's career as General Manager of Ambinab Nig Ltd, where for more than seventeen years the work centred on embassies and similar establishments.</p>
+      </div>
+      <div class="cell" data-reveal style="--i:1">
+        <h3 class="label">Who we serve</h3>
+        <p>Corporate, governmental and non-governmental organisations, and individuals alike.</p>
+      </div>
+      <div class="cell highlight" data-reveal style="--i:2">
+        <p class="big"><b data-count="10" data-suffix="+">10+</b></p>
+        <p>of our trained staff have joined the US Embassy's Facility Maintenance Section, in its electrical, mechanical, plumbing and air-conditioning teams.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about { border-top: 1px solid var(--border); }
+  /* With the small label gone, the heading starts the section; keep the gap under it moderate */
+  .section-head { margin-bottom: var(--s5); }
+  .statement {
+    font-family: var(--font-display); font-stretch: 90%; font-weight: 600; font-size: var(--step-4);
+    line-height: 1.15; letter-spacing: -.015em; max-width: 30ch; margin-bottom: var(--s6);
+  }
+  .row { display: grid; border-top: 1px solid var(--text); }
+  @media (min-width: 800px) { .row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .cell { padding: var(--s3) var(--s3) var(--s2) 0; border-bottom: 1px solid var(--border); }
+  @media (min-width: 800px) {
+    .cell { border-bottom: 0; }
+    .cell + .cell { border-left: 1px solid var(--border); padding-left: var(--s3); }
+  }
+  .cell h3 { margin-bottom: var(--s2); }
+  .cell p { color: var(--text-muted); max-width: 38ch; }
+  .highlight .big { color: var(--accent); margin-bottom: var(--s1); }
+  .big b { font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: 760; font-size: var(--step-6); line-height: 1; letter-spacing: -.02em; }
+</style>

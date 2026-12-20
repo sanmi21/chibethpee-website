@@ -1,16 +1,18 @@
 ---
 import { company, quoteHref } from '../data/site';
 const links = [
-  { href: '#work', label: 'Work' },
-  { href: '#record', label: 'Record' },
+  { href: '#about', label: 'Who we are' },
   { href: '#services', label: 'Services' },
+  { href: '#clients', label: 'Clients' },
+  { href: '#record', label: 'Track record' },
   { href: '#contact', label: 'Contact' },
 ];
 ---
 <header class="site-header" data-header>
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label={`${company.name}, back to top`}>
-      <img src="/assets/img/logo-simple.svg" alt="" width="858" height="146" />
+      <img class="logo-light" src="/assets/img/logo-simple-reversed.svg" alt="" width="858" height="146" />
+      <img class="logo-dark" src="/assets/img/logo-simple.svg" alt="" width="858" height="146" />
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-btn>
       <span class="bars" aria-hidden="true"><i></i><i></i></span><span class="menu-text">Menu</span>
@@ -20,19 +22,27 @@ const links = [
         {links.map((l) => <li><a href={l.href} data-nav-link>{l.label}</a></li>)}
       </ul>
       <span class="indicator" aria-hidden="true" data-indicator></span>
-      <a class="btn quote" href={quoteHref}>Request a quote</a>
+      <a class="btn btn-sm quote" href={quoteHref}>Request a quote</a>
     </nav>
   </div>
 </header>
 
 <style>
   .site-header {
-    position: sticky; top: 0; z-index: 50;
+    /* Fixed and transparent over the hero photo; turns solid once the page scrolls (or the menu opens) */
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
     border-bottom: 1px solid transparent;
     transition: background-color var(--dur-ui) var(--ease), border-color var(--dur-ui) var(--ease), backdrop-filter var(--dur-ui) var(--ease);
   }
-  .site-header.is-scrolled { background: rgba(246, 244, 239, .82); backdrop-filter: blur(12px) saturate(1.2); -webkit-backdrop-filter: blur(12px) saturate(1.2); border-bottom-color: var(--border); }
-  @supports not (backdrop-filter: blur(1px)) { .site-header.is-scrolled { background: var(--bg); } }
+  .site-header.is-scrolled, .site-header.menu-open { background: rgba(246, 244, 239, .82); backdrop-filter: blur(12px) saturate(1.2); -webkit-backdrop-filter: blur(12px) saturate(1.2); border-bottom-color: var(--border); }
+  @supports not (backdrop-filter: blur(1px)) { .site-header.is-scrolled, .site-header.menu-open { background: var(--bg); } }
+  .logo-dark { display: none; }
+  .site-header:is(.is-scrolled, .menu-open) .logo-dark { display: block; }
+  .site-header:is(.is-scrolled, .menu-open) .logo-light { display: none; }
+  /* Light text while over the photo */
+  .site-header:not(.is-scrolled):not(.menu-open) .nav ul a { color: rgba(255, 255, 255, .82); }
+  .site-header:not(.is-scrolled):not(.menu-open) .nav ul a:hover { color: #fff; }
+  .site-header:not(.is-scrolled):not(.menu-open) :focus-visible { outline-color: #fff; }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); height: 76px; }
   .brand img { height: 40px; width: auto; }
   .nav { display: flex; align-items: center; gap: var(--s4); position: relative; }
@@ -44,8 +54,9 @@ const links = [
     transform-origin: left; transform: translateX(var(--ix, 0)) scaleX(var(--iw, 0)); opacity: var(--io, 0);
     transition: transform var(--dur-ui) var(--ease), opacity var(--dur-ui) var(--ease);
   }
-  .quote { padding: 11px 16px; font-size: .95rem; }
+
   .menu-btn { display: none; }
+  .site-header:not(.is-scrolled):not(.menu-open) .menu-btn { color: #fff; }
 
   @media (max-width: 860px) {
     .bar { height: 64px; }
@@ -68,6 +79,6 @@ const links = [
     .nav ul { flex-direction: column; gap: 0; }
     .nav ul a { display: block; padding: var(--s2) 0; border-bottom: 1px solid var(--border); font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: 700; font-size: var(--step-2); color: var(--text); }
     .indicator { display: none; }
-    .quote { justify-content: center; padding: 15px 22px; font-size: var(--step-0); }
+    .quote { height: 48px; padding: 0 24px; font-size: var(--step-0); }
   }
 </style>

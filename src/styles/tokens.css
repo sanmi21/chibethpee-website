@@ -7,6 +7,7 @@
   /* ── Colour ─────────────────────────────────────────── */
   --bg: #F6F4EF;            /* paper */
   --surface: #FFFFFF;
+  --bg-alt: #EEEBE3;        /* alternate section band; muted text on it ≈ 5.2:1 */
   --border: #E2DDD2;        /* 1px hairlines */
   --border-strong: #8C8577; /* 3.33:1, for UI boundaries only */
   --text: #14202D;          /* ink: 14.99:1 on paper */

@@ -1,40 +1,48 @@
 ---
-import { services } from '../data/site';
+// 02 Services: the profile's 14 services, full-width grid
+import { services, quoteHref } from '../data/site';
 ---
 <section class="section services" id="services" aria-labelledby="services-title">
   <div class="wrap">
-    <div class="head">
-      <div class="section-head" data-reveal>
-        <p class="label"><b>04</b> Services</p>
-        <h2 id="services-title" class="display">What we take on</h2>
-      </div>
-      <p class="intro" data-reveal>Offices and residences, from one repair to a full build.</p>
+    <div class="section-head" data-reveal>
+      <h2 id="services-title" class="display">What we offer</h2>
+      <p class="intro">Virtually all aspects of consultancy and facility management services in the construction industry.</p>
     </div>
-    <ol class="index">
+    <ol class="grid">
       {services.map((s, i) => (
-        <li data-glow data-reveal style={`--i:${i % 3}`}>
+        <li data-glow data-reveal style={`--i:${i % 4}`}>
           <span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-          <h3 class="display">{s.group}</h3>
-          <p>{s.items.join(' · ')}</p>
+          <h3 class="display">{s.name}</h3>
+          {s.detail && <p>{s.detail}</p>}
         </li>
       ))}
+      <!-- Fills the last row of the grid at every width, and points to the one action -->
+      <li class="more ink" data-reveal>
+        <h3 class="display">Something not listed?</h3>
+        <p>We cover virtually all aspects of facility management. Tell us what you need.</p>
+        <a class="btn" href={quoteHref}>
+          Request a quotation
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </li>
     </ol>
   </div>
 </section>
 
 <style>
   .services { border-top: 1px solid var(--border); }
-  .head { display: grid; gap: var(--s3); margin-bottom: var(--s6); }
-  .head .section-head { margin-bottom: 0; }
-  .intro { color: var(--text-muted); max-width: 36ch; font-size: var(--step-1); line-height: 1.45; }
-  @media (min-width: 960px) { .head { grid-template-columns: 1fr 1fr; align-items: end; } }
-
-  .index { list-style: none; padding: 0; display: grid; border-top: 1px solid var(--text); }
-  @media (min-width: 700px) { .index { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1100px) { .index { grid-template-columns: repeat(3, 1fr); } }
-  .index li { padding: var(--s3) var(--s3) var(--s4) 0; border-bottom: 1px solid var(--border); display: grid; gap: var(--s1); align-content: start; }
-  @media (min-width: 700px) { .index li { padding-left: var(--s3); border-right: 1px solid var(--border); } }
+  .intro { color: var(--text-muted); font-size: var(--step-1); line-height: 1.45; max-width: 44ch; }
+  .grid { list-style: none; padding: 0; display: grid; border-top: 1px solid var(--text); border-left: 1px solid var(--border); grid-template-columns: 1fr; }
+  /* Fixed column counts so the 14 services + the quotation tile always end on a full row */
+  @media (min-width: 520px) { .grid { grid-template-columns: repeat(2, 1fr); } .more { grid-column: span 2; } }
+  @media (min-width: 800px) { .grid { grid-template-columns: repeat(3, 1fr); } .more { grid-column: span 1; } }
+  @media (min-width: 1100px) { .grid { grid-template-columns: repeat(4, 1fr); } .more { grid-column: span 2; } }
+  .more { background: var(--ink-bg); color: var(--ink-text); align-content: center; gap: var(--s2) !important; }
+  .more h3 { color: #fff; margin-top: 0; }
+  .more p { color: var(--ink-muted) !important; max-width: 40ch; }
+  .more .btn { justify-self: start; margin-top: var(--s1); }
+  .grid li { display: grid; align-content: start; gap: var(--s1); padding: var(--s3); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); min-height: 168px; }
   .n { font: 500 var(--step--1)/1 var(--font-mono); color: var(--accent); }
   h3 { font-size: var(--step-2); margin-top: var(--s2); }
-  .index p { color: var(--text-muted); }
+  .grid p { color: var(--text-muted); font-size: .97rem; }
 </style>

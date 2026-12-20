@@ -30,18 +30,47 @@ h2.display { font-size: var(--step-5); }
 .section-head { display: grid; gap: var(--s2); margin-bottom: var(--s6); }
 .section-head h2 { max-width: 15ch; }
 
-/* Buttons: one primary style, used for the one action */
+/* Buttons: pill-shaped, in the style of mercury.com.
+   - .btn         solid pill (the one action). A soft highlight follows the cursor inside it,
+                  a lightweight CSS take on Mercury's "fluid" button.
+   - .btn-glass   frosted-glass pill for secondary actions: see-through fill, hairline border, blurred backdrop.
+   - .btn-sm      compact size (header). */
 .btn {
-  display: inline-flex; align-items: center; gap: var(--s1);
-  font: 600 var(--step-0)/1 var(--font-body); text-decoration: none;
-  padding: 15px 22px; border-radius: var(--radius); border: 1px solid transparent;
+  --btn-ease: cubic-bezier(0, 0, .2, 1);
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s1);
+  height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid transparent;
+  font: 500 var(--step-0)/1 var(--font-body); letter-spacing: .005em; white-space: nowrap; text-decoration: none;
   background: var(--accent); color: var(--accent-contrast); cursor: pointer;
-  transition: transform var(--dur-micro) var(--ease), background-color var(--dur-micro) var(--ease);
+  transition: background-color .3s var(--btn-ease), border-color .3s var(--btn-ease), color .3s var(--btn-ease), transform var(--dur-micro) var(--ease);
 }
-.btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
-.btn:active { transform: translateY(0) scale(.98); transition-duration: 80ms; }
-.btn svg { width: 18px; height: 18px; transition: transform var(--dur-ui) var(--ease); }
-.btn:hover svg { transform: translateX(3px); }
+.btn:hover { background: var(--accent-hover); }
+.btn:active { transform: scale(.97); transition-duration: 80ms; }
+/* cursor-following highlight (moved with transform; faded with opacity) */
+.btn::before {
+  content: ""; position: absolute; z-index: -1; left: -70px; top: -70px; width: 140px; height: 140px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, .32), transparent);
+  transform: translate(var(--mx, -200px), var(--my, -200px)); opacity: 0;
+  transition: opacity .3s var(--btn-ease); pointer-events: none;
+}
+.btn:hover::before { opacity: 1; }
+@media (hover: none) { .btn::before { display: none; } }
+.btn svg { width: 18px; height: 18px; flex: none; transition: transform var(--dur-ui) var(--ease); }
+.btn:hover .arrow { transform: translateX(3px); }
+
+.btn-sm { height: 36px; padding: 0 16px; font-size: .92rem; }
+
+/* Frosted glass, for dark/photo backgrounds (default) */
+.btn-glass {
+  background: rgba(255, 255, 255, .12); color: #fff; border: 1px solid rgba(255, 255, 255, .3);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+}
+.btn-glass:hover { background: rgba(255, 255, 255, .2); border-color: rgba(255, 255, 255, .45); }
+.btn-glass::before { background: radial-gradient(closest-side, rgba(255, 255, 255, .22), transparent); }
+/* …and on light (paper) backgrounds */
+.btn-glass.on-light { background: rgba(20, 32, 45, .05); color: var(--text); border-color: rgba(20, 32, 45, .18); }
+.btn-glass.on-light:hover { background: rgba(20, 32, 45, .09); border-color: rgba(20, 32, 45, .3); }
+.btn-glass.on-light::before { background: radial-gradient(closest-side, rgba(163, 58, 46, .14), transparent); }
 .textlink { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--border-strong); transition: text-decoration-color var(--dur-micro) var(--ease); }
 .textlink:hover { text-decoration-color: currentColor; }
 

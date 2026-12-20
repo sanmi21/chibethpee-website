@@ -5,4 +5,7 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   build: { format: 'directory' },
   compressHTML: true,
+  // Dev only: the project lives in OneDrive, which can swallow file-change events,
+  // so the preview sometimes kept old styles. Polling makes it pick up every edit.
+  vite: { server: { watch: { usePolling: true, interval: 300 } } },
 });

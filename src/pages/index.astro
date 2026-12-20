@@ -2,10 +2,12 @@
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
-import InstallStory from '../components/InstallStory.astro';
-import Record from '../components/Record.astro';
+import About from '../components/About.astro';
 import Services from '../components/Services.astro';
-import Origin from '../components/Origin.astro';
+import Clients from '../components/Clients.astro';
+import Record from '../components/Record.astro';
+import Reach from '../components/Reach.astro';
+import People from '../components/People.astro';
 import Contact from '../components/Contact.astro';
 ---
 <Base
@@ -14,11 +16,14 @@ import Contact from '../components/Contact.astro';
 >
   <Header />
   <main id="main">
+    <!-- Sections follow the company profile, top to bottom; each runs full width -->
     <Hero />
-    <InstallStory />
-    <Record />
+    <About />
     <Services />
-    <Origin />
+    <Clients />
+    <Record />
+    <Reach />
+    <People />
     <Contact />
   </main>
 </Base>

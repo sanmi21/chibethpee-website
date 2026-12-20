@@ -20,7 +20,7 @@ Brand notes and sources: [brand.md](brand.md).
 > Astro is pinned to v5. Astro 7 needs the Microsoft Visual C++ Redistributable, which isn't installed on this PC.
 
 ## Layout
-- `src/pages/index.astro`: assembles the page from `src/components/*` (Header, Hero, InstallStory, Record, Services, Origin, Contact)
+- `src/pages/index.astro`: assembles the page from `src/components/*` in the company profile's order: Hero, About, Services, Clients, Record (timeline), Reach (beyond Nigeria), People (safety), Contact. Every section is full width.
 - `src/scripts/motion.ts`: nav, mobile menu, reveals, count-ups, sticky story, cursor highlight
 - `src/data/site.ts`: all company facts (contacts, services, clients). Edit copy here.
 - `src/styles/tokens.css` / `global.css`: brand colours and styles
