@@ -87,7 +87,7 @@ const slides = [
     position: relative; isolation: isolate; overflow: hidden;
     /* Fill the whole screen. svh = the visible height on phones (excludes the browser's address bar);
        the vh line is a fallback for older browsers. 560px floor keeps the text from cramping on short screens. */
-    min-height: max(560px, 100vh); min-height: max(560px, 100svh);
+    min-height: max(560px, calc(100vh / var(--page-zoom))); min-height: max(560px, calc(100svh / var(--page-zoom)));
     display: flex; align-items: center;
     background: var(--ink-bg); color: var(--ink-text);
   }

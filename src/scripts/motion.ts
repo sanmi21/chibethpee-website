@@ -28,6 +28,10 @@ if (menuBtn && nav) {
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { set(false); menuBtn.focus(); } });
 }
 
+/* Page scale (see --page-zoom in tokens.css): measurements come back in screen pixels,
+   positions we set are in page pixels, so divide by the scale. */
+const pageZoom = () => parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+
 /* ── Nav: animated active-section indicator ──────────────── */
 const links = $$<HTMLAnchorElement>('[data-nav-link]');
 const indicator = $<HTMLElement>('[data-indicator]');
@@ -38,8 +42,9 @@ const moveIndicator = (link?: HTMLAnchorElement) => {
   link.setAttribute('aria-current', 'true');
   const navBox = indicator.parentElement!.getBoundingClientRect();
   const box = link.getBoundingClientRect();
-  indicator.style.setProperty('--ix', `${box.left - navBox.left}px`);
-  indicator.style.setProperty('--iw', `${box.width / 100}`);
+  const z = pageZoom();
+  indicator.style.setProperty('--ix', `${(box.left - navBox.left) / z}px`);
+  indicator.style.setProperty('--iw', `${box.width / z / 100}`);
   indicator.style.setProperty('--io', '1');
 };
 const sections = links.map((l) => $<HTMLElement>(l.hash)).filter(Boolean) as HTMLElement[];
@@ -92,8 +97,9 @@ if (matchMedia('(hover: hover)').matches) {
     const el = (e.target as HTMLElement).closest<HTMLElement>('.btn, [data-glow]');
     if (!el) return;
     const r = el.getBoundingClientRect();
-    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    el.style.setProperty('--my', `${e.clientY - r.top}px`);
+    const z = pageZoom();
+    el.style.setProperty('--mx', `${(e.clientX - r.left) / z}px`);
+    el.style.setProperty('--my', `${(e.clientY - r.top) / z}px`);
   }, { passive: true });
 }
 
