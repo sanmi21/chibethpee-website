@@ -1,6 +1,8 @@
 ---
-// 02 Services: the profile's 14 services, full-width grid
-import { services, quoteHref } from '../data/site';
+// What we offer: three lead services as large photo cards (doors open the gallery), then the rest of the
+// profile's services in an icon grid.
+import { featuredServices, services, quoteHref } from '../data/site';
+import Icon from './Icon.astro';
 ---
 <section class="section services" id="services" aria-labelledby="services-title">
   <div class="wrap">
@@ -8,41 +10,93 @@ import { services, quoteHref } from '../data/site';
       <h2 id="services-title" class="display">What we offer</h2>
       <p class="intro">Virtually all aspects of consultancy and facility management services in the construction industry.</p>
     </div>
-    <ol class="grid">
+
+    <!-- Lead services -->
+    <ul class="lead" role="list">
+      {featuredServices.map((f, i) => (
+        <li data-reveal style={`--i:${i}`}>
+          <a class={`feature feature-${f.key}`} href={f.href}>
+            <img src={f.img} srcset={`${f.img} 600w, ${f.img2x} 1200w`} sizes="(min-width: 900px) 33vw, 92vw"
+                 width="600" height="750" loading="lazy" decoding="async" alt={f.alt} style={`object-position:${f.pos}`} />
+            <span class="shade" aria-hidden="true"></span>
+            <span class="body">
+              <h3 class="display">{f.name}</h3>
+              <span class="detail">{f.detail}</span>
+              <span class="cta btn btn-glass btn-sm"><span class="btn-label">{f.cta}</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Everything else we do -->
+    <div class="more-head" data-reveal>
+      <h3 class="display">Maintenance and facility services</h3>
+      <p>The day-to-day work that keeps offices and residences running.</p>
+    </div>
+    <ul class="grid" role="list">
       {services.map((s, i) => (
         <li data-glow data-reveal style={`--i:${i % 4}`}>
-          <span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-          <h3 class="display">{s.name}</h3>
+          <span class="ic"><Icon name={s.icon} /></span>
+          <h4 class="display">{s.name}</h4>
           {s.detail && <p>{s.detail}</p>}
         </li>
       ))}
-      <!-- Fills the last row of the grid at every width, and points to the one action -->
-      <li class="more ink" data-reveal>
-        <h3 class="display">Something not listed?</h3>
-        <p>We cover virtually all aspects of facility management. Tell us what you need.</p>
-        <a class="btn" href={quoteHref}>
-          Request a quotation
-          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
+      <!-- Spans the full last row at every width, and points to the one action -->
+      <li class="ask ink" data-reveal>
+        <div>
+          <h4 class="display">Something not listed?</h4>
+          <p>We cover virtually all aspects of facility management. Tell us what you need.</p>
+        </div>
+        <a class="btn" href={quoteHref}><span class="btn-label">Request a quotation</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </li>
-    </ol>
+    </ul>
   </div>
 </section>
 
 <style>
   .services { border-top: 1px solid var(--border); }
-  .intro { color: var(--text-muted); font-size: var(--step-1); line-height: 1.45; max-width: 44ch; }
+  .intro { color: var(--text-muted); font-size: var(--step-1); line-height: 1.45; }
+
+  /* ── Lead service cards ─────────────────────────────── */
+  .lead { list-style: none; padding: 0; margin: 0 0 var(--s7); display: grid; gap: var(--s2); grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .lead { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); } }
+  .feature {
+    position: relative; isolation: isolate; display: flex; align-items: flex-end; overflow: hidden;
+    aspect-ratio: 4 / 5; border-radius: 16px; color: #fff; text-decoration: none; background: var(--ink-bg);
+    box-shadow: 0 22px 44px -28px rgba(20, 32, 45, .55);
+  }
+  /* tall on phones and desktop; wider on tablets, where each card spans the full width */
+  @media (min-width: 600px) and (max-width: 899px) { .feature { aspect-ratio: 16 / 10; } }
+  .feature img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
+  .shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgba(12, 20, 30, .92) 0%, rgba(12, 20, 30, .62) 38%, rgba(12, 20, 30, .12) 70%, rgba(12, 20, 30, 0) 100%); }
+  .body { display: grid; gap: var(--s1); padding: var(--s4); width: 100%; }
+  .feature h3 { font-size: var(--step-3); line-height: 1.05; color: #fff; }
+  .detail { color: rgba(255, 255, 255, .82); max-width: 34ch; line-height: 1.45; }
+  /* frosted-glass pill, so it reads as a button; the whole card is the link, so hovering anywhere on the card
+     slides the arrow out (same reveal as every other button) */
+  .cta { justify-self: start; margin-top: var(--s2); }
+  .feature:is(:hover, :focus-visible) .cta .btn-label { transform: translateX(calc(-1 * var(--shift))); }
+  .feature:is(:hover, :focus-visible) .cta .arrow { transform: none; clip-path: inset(0); }
+  .feature:hover .cta { background: rgba(255, 255, 255, .2); border-color: rgba(255, 255, 255, .45); }
+  .feature:hover img { transform: scale(1.05); }
+  .feature:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  /* ── Everything else ────────────────────────────────── */
+  .more-head { display: grid; gap: var(--s1); margin-bottom: var(--s4); }
+  .more-head h3 { font-size: var(--step-3); }
+  .more-head p { color: var(--text-muted); max-width: 52ch; }
   .grid { list-style: none; padding: 0; display: grid; border-top: 1px solid var(--text); border-left: 1px solid var(--border); grid-template-columns: 1fr; }
-  /* Fixed column counts so the 14 services + the quotation tile always end on a full row */
-  @media (min-width: 520px) { .grid { grid-template-columns: repeat(2, 1fr); } .more { grid-column: span 2; } }
-  @media (min-width: 800px) { .grid { grid-template-columns: repeat(3, 1fr); } .more { grid-column: span 1; } }
-  @media (min-width: 1100px) { .grid { grid-template-columns: repeat(4, 1fr); } .more { grid-column: span 2; } }
-  .more { background: var(--ink-bg); color: var(--ink-text); align-content: center; gap: var(--s2) !important; }
-  .more h3 { color: #fff; margin-top: 0; }
-  .more p { color: var(--ink-muted) !important; max-width: 40ch; }
-  .more .btn { justify-self: start; margin-top: var(--s1); }
+  /* 12 services fill whole rows at 2, 3 and 4 columns; the ask spans the last row */
+  @media (min-width: 520px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 800px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1100px) { .grid { grid-template-columns: repeat(4, 1fr); } }
   .grid li { display: grid; align-content: start; gap: var(--s1); padding: var(--s3); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); min-height: 168px; }
-  .n { font: 500 var(--step--1)/1 var(--font-mono); color: var(--accent); }
-  h3 { font-size: var(--step-2); margin-top: var(--s2); }
+  .ic { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(163, 58, 46, .08); color: var(--accent); margin-bottom: var(--s1); transition: background-color var(--dur-ui) var(--ease), color var(--dur-ui) var(--ease); }
+  .grid li:hover .ic { background: var(--accent); color: #fff; }
+  h4 { font-size: var(--step-2); }
   .grid p { color: var(--text-muted); font-size: .97rem; }
+  .ask { grid-column: 1 / -1; min-height: 0 !important; background: var(--ink-bg); color: var(--ink-text); display: flex !important; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3) var(--s4) !important; }
+  .ask h4 { color: #fff; margin-bottom: 4px; }
+  .ask p { color: var(--ink-muted) !important; max-width: 48ch; }
 </style>

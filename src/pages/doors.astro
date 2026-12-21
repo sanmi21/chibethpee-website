@@ -1,0 +1,280 @@
+---
+// /doors/: the security-door gallery the "Security doors" service card opens.
+// Filter by style, open any door full screen (arrow keys / swipe to move, Esc to close), ask about a specific door.
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import QuoteBand from '../components/QuoteBand.astro';
+import Contact from '../components/Contact.astro';
+import { doors, doorQuoteHref, offices, company } from '../data/site';
+
+const styles = ['Contemporary', 'Wood grain', 'Classic'] as const;
+const count = (s: string) => doors.filter((d) => d.style === s).length;
+const src = (file: string, w: number) => `/assets/media/doors/${file}-${w}.webp`;
+const askHref = (name: string) => `mailto:${company.email}?subject=${encodeURIComponent(`Quotation request: security door (${name})`)}`;
+const [abuja] = offices;
+---
+<Base
+  title="Security doors: sales and installation | Chibethpee"
+  description="Security doors supplied and fitted by Chibethpee in Lagos and Abuja: contemporary, wood-grain and classic finishes. Browse the range and request a quotation."
+>
+  <Header home={false} />
+  <main id="main">
+    <!-- Intro: dark band (the header sits over it, like the home hero), with a fluted texture borrowed from the doors -->
+    <section class="intro ink" aria-labelledby="doors-title">
+      <div class="wrap">
+        <a class="back" href="/#services"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back to all services</a>
+        <p class="eyebrow">Security doors · Sales and installation</p>
+        <h1 id="doors-title" class="display">Security doors, supplied and fitted.</h1>
+        <p class="sub">A selection of the doors we supply and install. Tell us the size of the opening and the finish you want, and we'll quote for supply and fitting.</p>
+        <div class="actions">
+          <a class="btn" href={doorQuoteHref}><span class="btn-label">Request a quotation</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-glass" href={`tel:${abuja.tel}`}>Call {abuja.phone}</a>
+        </div>
+      </div>
+      <!-- Desktop: three doors fanned out on the right, like samples leaning in a showroom -->
+      <div class="fan" aria-hidden="true">
+        {['4-bronze-classical-double', '1-black-fluted', '7-walnut-grain'].map((file, i) => (
+          <img src={src(file, 600)} width="600" height="800" alt="" style={`--n:${i - 1}`} />
+        ))}
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery section" aria-labelledby="range-title">
+      <div class="wrap">
+        <div class="toolbar">
+          <h2 id="range-title" class="display">The range</h2>
+          <div class="filters" role="group" aria-label="Filter doors by style" data-filters>
+            <button type="button" class="chip" aria-pressed="true" data-filter="all">All <span>{doors.length}</span></button>
+            {styles.map((s) => <button type="button" class="chip" aria-pressed="false" data-filter={s}>{s} <span>{count(s)}</span></button>)}
+          </div>
+        </div>
+        <p class="status" aria-live="polite" data-status>Showing all {doors.length} doors</p>
+
+        <ul class="doors" role="list" data-doors>
+          {doors.map((d, i) => (
+            <li class="door" data-style={d.style} data-reveal style={`--i:${i % 4}`}>
+              <button type="button" class="open" data-open={i} aria-label={`View ${d.name} full screen`}>
+                <span class="frame">
+                  <img src={src(d.file, 600)} srcset={`${src(d.file, 600)} 600w, ${src(d.file, 1200)} 1200w`}
+                       sizes="(min-width: 1100px) 22vw, (min-width: 700px) 30vw, 46vw"
+                       width="600" height="800" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" alt={`${d.name}: ${d.note.toLowerCase()}.`} />
+                </span>
+                <span class="view" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>View
+                </span>
+              </button>
+              <div class="cap">
+                <h3 class="display">{d.name}</h3>
+                <p>{d.note}</p>
+                <span class="tag">{d.style}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Full-screen viewer -->
+    <dialog class="lightbox" aria-label="Door viewer" data-lightbox>
+      <div class="lb-inner">
+        <button type="button" class="lb-btn lb-close" data-close aria-label="Close viewer">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+        <button type="button" class="lb-btn lb-prev" data-prev aria-label="Previous door">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <figure class="lb-figure">
+          <img alt="" data-lb-img />
+          <figcaption>
+            <span class="lb-count" data-lb-count></span>
+            <h2 class="display" data-lb-name></h2>
+            <p data-lb-note></p>
+            <a class="btn btn-sm" href={doorQuoteHref} data-lb-ask><span class="btn-label">Ask about this door</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </figcaption>
+        </figure>
+        <button type="button" class="lb-btn lb-next" data-next aria-label="Next door">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </dialog>
+
+    <QuoteBand
+      title="Found a door you like?"
+      sub="Tell us which door, the size of the opening and where it's going. We'll quote for supply and installation."
+      href={doorQuoteHref}
+    />
+    <Contact />
+  </main>
+
+  <script type="application/json" id="door-data" set:html={JSON.stringify(doors.map((d) => ({ name: d.name, note: d.note, style: d.style, src: src(d.file, 1200), ask: askHref(d.name) })))} />
+</Base>
+
+<style>
+  /* ── Intro ─────────────────────────────────────────── */
+  .intro {
+    position: relative; isolation: isolate; overflow: hidden; color: var(--ink-text);
+    background:
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, .028) 0 2px, transparent 2px 14px),
+      radial-gradient(120% 140% at 85% 0%, #2A4561 0%, var(--ink-bg) 55%, #172739 100%);
+    padding: calc(76px + var(--s7)) 0 var(--s7);
+  }
+  .intro .wrap { position: relative; z-index: 1; }
+  .fan { display: none; }
+  @media (min-width: 1100px) {
+    .intro .wrap > * { max-width: 54%; }
+    .fan { display: block; position: absolute; right: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter))); bottom: -12%; width: 38%; max-width: 560px; aspect-ratio: 1 / 1; z-index: 0; }
+    .fan img {
+      position: absolute; left: 50%; bottom: 0; width: 46%; aspect-ratio: 3 / 4; height: auto; object-fit: cover; border-radius: 12px;
+      box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .6); transform-origin: 50% 120%;
+      transform: translateX(-50%) translateX(calc(var(--n) * 58%)) rotate(calc(var(--n) * 7deg));
+      transition: transform .7s var(--ease);
+    }
+    .fan img:nth-child(2) { z-index: 2; width: 52%; }
+    .intro:hover .fan img { transform: translateX(-50%) translateX(calc(var(--n) * 66%)) rotate(calc(var(--n) * 9deg)); }
+  }
+  .back { display: inline-flex; align-items: center; gap: 8px; margin-bottom: var(--s5); font: 500 var(--step--1)/1 var(--font-mono); color: var(--ink-muted); text-decoration: none; }
+  .back:hover { color: #fff; }
+  .back svg { transition: transform var(--dur-ui) var(--ease); }
+  .back:hover svg { transform: translateX(-3px); }
+  .eyebrow { font: 500 var(--step--1)/1.2 var(--font-mono); color: #F2B8AE; margin-bottom: var(--s2); }
+  h1 { font-size: var(--step-6); line-height: .98; color: #fff; max-width: 14ch; margin-bottom: var(--s3); }
+  .sub { font-size: var(--step-1); line-height: 1.45; max-width: 46ch; margin-bottom: var(--s5); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+
+  /* ── Toolbar ───────────────────────────────────────── */
+  .toolbar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s2); }
+  .toolbar h2 { font-size: var(--step-4); }
+  .filters { display: flex; flex-wrap: wrap; gap: var(--s1); }
+  .chip {
+    display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+    font: 500 .95rem/1 var(--font-body); color: var(--text); background: transparent; border: 1px solid var(--border);
+    transition: background-color var(--dur-ui) var(--ease), color var(--dur-ui) var(--ease), border-color var(--dur-ui) var(--ease);
+  }
+  .chip span { font: 500 .78rem/1 var(--font-mono); color: var(--text-muted); }
+  .chip:hover { border-color: var(--text); }
+  .chip[aria-pressed="true"] { background: var(--text); color: #fff; border-color: var(--text); }
+  .chip[aria-pressed="true"] span { color: rgba(255, 255, 255, .7); }
+  .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .status { font: 500 var(--step--1)/1.2 var(--font-mono); color: var(--text-muted); margin-bottom: var(--s4); }
+
+  /* ── Door grid ─────────────────────────────────────── */
+  .doors { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4) var(--s2); }
+  @media (min-width: 700px) { .doors { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5) var(--s3); } }
+  @media (min-width: 1100px) { .doors { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .door[hidden] { display: none; }
+  .open { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 14px; }
+  .frame { display: block; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 14px; background: #E9E5DC; box-shadow: 0 18px 36px -24px rgba(20, 32, 45, .5); }
+  .frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+  .view {
+    position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 999px;
+    font: 600 .85rem/1 var(--font-body); color: #fff; background: rgba(14, 24, 36, .55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    opacity: 0; transform: translateY(6px); transition: opacity var(--dur-ui) var(--ease), transform var(--dur-ui) var(--ease);
+  }
+  .open:hover .frame img { transform: scale(1.04); }
+  .open:hover .view, .open:focus-visible .view { opacity: 1; transform: none; }
+  .open:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  @media (hover: none) { .view { opacity: 1; transform: none; } }
+  .cap { padding-top: var(--s2); display: grid; gap: 4px; justify-items: start; }
+  .cap h3 { font-size: var(--step-1); }
+  .cap p { color: var(--text-muted); font-size: .95rem; line-height: 1.4; }
+  .tag { margin-top: 4px; font: 500 .75rem/1 var(--font-mono); color: var(--accent); }
+
+  /* ── Lightbox ──────────────────────────────────────── */
+  .lightbox { padding: 0; border: 0; max-width: none; max-height: none; width: 100%; height: 100%; background: transparent; color: #fff; }
+  .lightbox::backdrop { background: rgba(10, 16, 24, .92); backdrop-filter: blur(6px); }
+  .lightbox[open] { animation: lb-in .35s var(--ease) both; }
+  @keyframes lb-in { from { opacity: 0; } to { opacity: 1; } }
+  .lb-inner { position: relative; height: 100%; display: grid; grid-template-columns: 72px minmax(0, 1fr) 72px; align-items: center; }
+  .lb-figure { margin: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s3); padding: var(--s4) 0; }
+  /* the photo takes what is left of the screen after the caption, so name and button always stay in view */
+  .lb-figure img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh / var(--page-zoom) - 240px); border-radius: 10px; transition: opacity .25s ease; }
+  .lb-figure img.is-swapping { opacity: 0; }
+  .lb-figure figcaption { display: grid; justify-items: center; gap: 6px; text-align: center; }
+  .lb-count { font: 500 var(--step--1)/1 var(--font-mono); color: rgba(255, 255, 255, .6); }
+  .lb-figure h2 { font-size: var(--step-2); color: #fff; }
+  .lb-figure p { color: rgba(255, 255, 255, .72); margin-bottom: var(--s1); }
+  .lb-btn { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .25); background: rgba(255, 255, 255, .06); color: #fff; cursor: pointer; justify-self: center; transition: background-color var(--dur-ui) var(--ease); }
+  .lb-btn:hover { background: rgba(255, 255, 255, .16); }
+  .lb-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .lb-close { position: absolute; top: var(--s3); right: var(--s3); z-index: 2; width: 46px; height: 46px; }
+  @media (max-width: 699px) {
+    .lb-inner { grid-template-columns: 1fr; }
+    .lb-prev, .lb-next { position: absolute; bottom: var(--s3); z-index: 2; width: 46px; height: 46px; }
+    .lb-prev { left: var(--s3); } .lb-next { right: var(--s3); }
+    .lb-figure { padding: var(--s7) var(--s2) calc(var(--s4) + 56px); }
+    .lb-figure img { max-height: calc(100dvh - 330px); }
+  }
+</style>
+
+<script>
+  type Door = { name: string; note: string; style: string; src: string; ask: string };
+  const data: Door[] = JSON.parse(document.getElementById('door-data')!.textContent || '[]');
+  const items = [...document.querySelectorAll<HTMLElement>('[data-doors] .door')];
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const status = document.querySelector<HTMLElement>('[data-status]')!;
+
+  /* ── Filter ── */
+  let visible = data.map((_, i) => i);
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    const f = chip.dataset.filter!;
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    visible = [];
+    items.forEach((el, i) => {
+      const show = f === 'all' || el.dataset.style === f;
+      el.hidden = !show;
+      if (show) { visible.push(i); el.classList.add('is-in'); }
+    });
+    status.textContent = f === 'all' ? `Showing all ${data.length} doors` : `Showing ${visible.length} ${f.toLowerCase()} ${visible.length === 1 ? 'door' : 'doors'}`;
+  }));
+
+  /* ── Lightbox ── */
+  const lb = document.querySelector<HTMLDialogElement>('[data-lightbox]')!;
+  const img = lb.querySelector<HTMLImageElement>('[data-lb-img]')!;
+  const nameEl = lb.querySelector<HTMLElement>('[data-lb-name]')!;
+  const noteEl = lb.querySelector<HTMLElement>('[data-lb-note]')!;
+  const countEl = lb.querySelector<HTMLElement>('[data-lb-count]')!;
+  const ask = lb.querySelector<HTMLAnchorElement>('[data-lb-ask]')!;
+  let pos = 0; // position within the currently visible doors
+  let opener: HTMLElement | null = null;
+
+  const render = (animate: boolean) => {
+    const d = data[visible[pos]];
+    const apply = () => {
+      img.src = d.src; img.alt = `${d.name}: ${d.note.toLowerCase()}.`;
+      nameEl.textContent = d.name; noteEl.textContent = `${d.note} · ${d.style}`;
+      countEl.textContent = `${pos + 1} / ${visible.length}`;
+      ask.href = d.ask;
+      img.classList.remove('is-swapping');
+    };
+    if (!animate) return apply();
+    img.classList.add('is-swapping');
+    setTimeout(apply, 180);
+  };
+  const step = (dir: number) => { pos = (pos + dir + visible.length) % visible.length; render(true); };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((btn) => btn.addEventListener('click', () => {
+    opener = btn;
+    pos = Math.max(0, visible.indexOf(Number(btn.dataset.open)));
+    render(false);
+    lb.showModal();
+  }));
+  lb.querySelector('[data-close]')!.addEventListener('click', () => lb.close());
+  lb.querySelector('[data-prev]')!.addEventListener('click', () => step(-1));
+  lb.querySelector('[data-next]')!.addEventListener('click', () => step(1));
+  lb.addEventListener('close', () => opener?.focus());
+  // click on the dark area (not the photo or controls) closes
+  lb.addEventListener('click', (e) => { if (e.target === lb || (e.target as HTMLElement).classList.contains('lb-inner') || (e.target as HTMLElement).classList.contains('lb-figure')) lb.close(); });
+  lb.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  });
+  // swipe on touch screens
+  let x0: number | null = null;
+  lb.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+  });
+</script>

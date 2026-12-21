@@ -16,23 +16,63 @@ export const offices = [
   { city: 'Lagos', lines: ['KM 3 Lagos–Badagry Expressway', 'Opp. General Filling Station', 'Alafia Bus Stop, Lagos'], phone: '0803 330 3535', tel: '+2348033303535' },
 ];
 
-// Profile: "We offer virtually all and specialized aspects of consultancy and Facility Management services"
-export const services = [
-  { name: 'Turnkey projects', detail: 'Design, build and manage' },
-  { name: 'Facility management', detail: 'Maintenance and make-ready of offices and residences' },
-  { name: 'Janitorial cleaning', detail: 'Cleaning and housekeeping services' },
-  { name: 'Fumigation', detail: 'Pesticide and pest control' },
-  { name: 'Security upgrades', detail: 'CCTV, access controls, burglary and fire alarm systems' },
-  { name: 'Metal works', detail: '' },
-  { name: 'Construction works', detail: 'Remodelling, renovation and alteration' },
-  { name: 'Mechanical and plumbing', detail: 'Installation and maintenance' },
-  { name: 'Electrical', detail: 'Installation and maintenance' },
-  { name: 'HVAC', detail: 'Air-conditioning installation and maintenance' },
-  { name: 'Joinery', detail: 'Installation and maintenance' },
-  { name: 'Generators', detail: 'Installation and maintenance' },
-  { name: 'Appliances', detail: 'Installation and maintenance' },
-  { name: 'Swimming pools', detail: 'Maintenance and supply of chemical purifiers' },
+// Lead services: shown first as large photo cards.
+// Doors: added by the company (Dec 2026). CCTV and construction: from the profile's service list.
+export const featuredServices = [
+  {
+    key: 'doors', name: 'Security doors',
+    detail: 'Security doors supplied and fitted, in contemporary, wood-grain and classic finishes.',
+    href: '/doors/', cta: 'See the door gallery',
+    img: '/assets/media/doors/1-black-fluted-600.webp', img2x: '/assets/media/doors/1-black-fluted-1200.webp', pos: '50% 40%',
+    alt: 'A matt black security door with fine vertical fluting, standing in a workshop.',
+  },
+  {
+    key: 'cctv', name: 'CCTV and security systems',
+    detail: 'CCTV, access controls, burglary and fire alarm systems.',
+    href: `mailto:chibethpee@yahoo.com?subject=${encodeURIComponent('Quotation request: CCTV and security systems')}`, cta: 'Request a quotation',
+    img: '/assets/media/hero-cctv-1000.webp', img2x: '/assets/media/hero-cctv.webp', pos: '86% 50%',
+    alt: 'A steel CCTV cross-arm with two bullet cameras and a copper lightning arrestor.',
+  },
+  {
+    key: 'construction', name: 'Construction works',
+    detail: 'Remodelling, renovation and alteration.',
+    href: `mailto:chibethpee@yahoo.com?subject=${encodeURIComponent('Quotation request: construction works')}`, cta: 'Request a quotation',
+    img: '/assets/media/headline/3-concrete-floor-pour-1000.webp', img2x: '/assets/media/headline/3-concrete-floor-pour-1600.webp', pos: '38% 60%',
+    alt: 'A crew pouring a reinforced concrete floor inside a large steel-roofed building, with a mixer truck at the side.',
+  },
 ];
+
+// Profile: "We offer virtually all and specialized aspects of consultancy and Facility Management services"
+// (Security upgrades and Construction works now lead, above). icon: a key in components/Icon.astro
+export const services = [
+  { name: 'Turnkey projects', detail: 'Design, build and manage', icon: 'key' },
+  { name: 'Facility management', detail: 'Maintenance and make-ready of offices and residences', icon: 'building' },
+  { name: 'Janitorial cleaning', detail: 'Cleaning and housekeeping services', icon: 'sparkle' },
+  { name: 'Fumigation', detail: 'Pesticide and pest control', icon: 'bug' },
+  { name: 'Metal works', detail: '', icon: 'hammer' },
+  { name: 'Mechanical and plumbing', detail: 'Installation and maintenance', icon: 'wrench' },
+  { name: 'Electrical', detail: 'Installation and maintenance', icon: 'bolt' },
+  { name: 'HVAC', detail: 'Air-conditioning installation and maintenance', icon: 'snowflake' },
+  { name: 'Joinery', detail: 'Installation and maintenance', icon: 'saw' },
+  { name: 'Generators', detail: 'Installation and maintenance', icon: 'plug' },
+  { name: 'Appliances', detail: 'Installation and maintenance', icon: 'appliance' },
+  { name: 'Swimming pools', detail: 'Maintenance and supply of chemical purifiers', icon: 'pool' },
+];
+export const serviceCount = featuredServices.length + services.length;
+
+// Door gallery (/doors/). Names describe what is visible in each photo; no specs or prices are claimed.
+export type DoorStyle = 'Contemporary' | 'Wood grain' | 'Classic';
+export const doors: { file: string; name: string; note: string; style: DoorStyle }[] = [
+  { file: '1-black-fluted', name: 'Black fluted', note: 'Matt black with fine vertical fluting', style: 'Contemporary' },
+  { file: '2-white-steel-inlay', name: 'White with steel inlays', note: 'Gloss white, four brushed-steel inlay lines', style: 'Contemporary' },
+  { file: '3-grey-brushed-grooved', name: 'Brushed grey', note: 'Brushed grey texture with black grooves', style: 'Contemporary' },
+  { file: '4-bronze-classical-double', name: 'Bronze classic, double leaf', note: 'Raised mouldings, side leaf and steel pull bar', style: 'Classic' },
+  { file: '5-charcoal-grooved', name: 'Charcoal grooved', note: 'Charcoal with horizontal grooves, shown fitted', style: 'Contemporary' },
+  { file: '6-rosewood-grain', name: 'Rosewood grain', note: 'Rosewood-grain finish, shown fitted', style: 'Wood grain' },
+  { file: '7-walnut-grain', name: 'Walnut grain', note: 'Walnut-grain finish, flush face', style: 'Wood grain' },
+  { file: '8-graphite-ribbed-stripe', name: 'Graphite stripe', note: 'Graphite with a ribbed vertical stripe', style: 'Contemporary' },
+];
+export const doorQuoteHref = `mailto:chibethpee@yahoo.com?subject=${encodeURIComponent('Quotation request: security doors')}`;
 
 // Profile: "we have undertaken Maintenance and Make-Ready, Security Upgrading and some
 // construction projects in the following Establishments"

@@ -18,7 +18,7 @@ a { color: inherit; }
 .section { padding-block: var(--section); }
 
 /* Display type */
-.display { font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: 760; letter-spacing: -0.022em; line-height: 1.02; }
+.display { font-family: var(--font-display); font-optical-sizing: auto; font-weight: var(--display-weight); letter-spacing: -0.015em; line-height: 1.05; }
 h2.display { font-size: var(--step-5); }
 
 /* Drawing-sheet labels: "02 / Track record" */
@@ -37,9 +37,11 @@ h2.display { font-size: var(--step-5); }
    - .btn-sm      compact size (header). */
 .btn {
   --btn-ease: cubic-bezier(0, 0, .2, 1);
+  --pad: 24px; --ar: 18px;               /* side padding, arrow size */
+  --shift: calc((var(--s1) + var(--ar)) / 2); /* how far the label slides left to make room for the arrow */
   position: relative; isolation: isolate; overflow: hidden;
   display: inline-flex; align-items: center; justify-content: center; gap: var(--s1);
-  height: 48px; padding: 0 24px; border-radius: 999px; border: 1px solid transparent;
+  height: 48px; padding: 0 var(--pad); border-radius: 999px; border: 1px solid transparent;
   font: 500 var(--step-0)/1 var(--font-body); letter-spacing: .005em; white-space: nowrap; text-decoration: none;
   background: var(--accent); color: var(--accent-contrast); cursor: pointer;
   transition: background-color .3s var(--btn-ease), border-color .3s var(--btn-ease), color .3s var(--btn-ease), transform var(--dur-micro) var(--ease);
@@ -56,9 +58,23 @@ h2.display { font-size: var(--step-5); }
 .btn:hover::before { opacity: 1; }
 @media (hover: none) { .btn::before { display: none; } }
 .btn svg { width: 18px; height: 18px; flex: none; transition: transform var(--dur-ui) var(--ease); }
-.btn:hover .arrow { transform: translateX(3px); }
+/* Arrow reveal: at rest the arrow hides under the end of the word (clipped away). On hover the word slides
+   left and the arrow slides out from underneath it. The button keeps its width, so nothing next to it moves. */
+.btn-label { display: block; transition: transform .45s var(--ease); }
+.btn .arrow {
+  position: absolute; top: 50%; right: calc(var(--pad) - var(--shift)); width: var(--ar); height: var(--ar); margin-top: calc(var(--ar) / -2);
+  transform: translateX(calc(-1 * var(--shift))); clip-path: inset(0 0 0 100%);
+  transition: transform .45s var(--ease), clip-path .45s var(--ease);
+}
+.btn:is(:hover, :focus-visible) .btn-label { transform: translateX(calc(-1 * var(--shift))); }
+.btn:is(:hover, :focus-visible) .arrow { transform: none; clip-path: inset(0); }
+/* touch screens have no hover: show the arrow out */
+@media (hover: none) {
+  .btn .btn-label { transform: translateX(calc(-1 * var(--shift))); }
+  .btn .arrow { transform: none; clip-path: inset(0); }
+}
 
-.btn-sm { height: 36px; padding: 0 16px; font-size: .92rem; }
+.btn-sm { --pad: 20px; --ar: 16px; height: 36px; font-size: .92rem; }
 
 /* Frosted glass, for dark/photo backgrounds (default) */
 .btn-glass {

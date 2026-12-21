@@ -23,7 +23,7 @@
   --ink-border: rgba(243, 239, 230, .16);
 
   /* ── Type ───────────────────────────────────────────── */
-  --font-display: "Archivo Variable", "Arial Narrow", system-ui, sans-serif;
+  --font-display: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;  /* optical sizing picks the Display cut at headline sizes */
   --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
   /* 1.25 (major third) scale on a 17px base; top steps are fluid */
@@ -35,7 +35,7 @@
   --step-4: clamp(2rem, 1.5rem + 2vw, 2.594rem);
   --step-5: clamp(2.35rem, 1.6rem + 3.2vw, 3.242rem);
   --step-6: clamp(2.6rem, 1.5rem + 4.6vw, 4.053rem);
-  --display-stretch: 82%;   /* Archivo width axis: semi-condensed */
+  --display-weight: 600;    /* semibold: serif headlines look premium at 600, heavy above it */
   --measure: 64ch;
 
   /* ── Space: 8px grid ─────────────────────────────────── */

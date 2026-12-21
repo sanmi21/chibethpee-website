@@ -1,17 +1,12 @@
 ---
-// 07 Contact: full width, centred. Offices in one row, then a sign-off from the MD (as the profile closes).
-import { company, offices, quoteHref } from '../data/site';
+// Contact details + footer. The ask ("Send us the site and the scope") now lives in the photo band above (QuoteBand).
+// Offices in one row, then a sign-off from the MD (as the profile closes).
+import { company, offices } from '../data/site';
 const year = new Date().getFullYear();
 ---
 <section class="contact ink" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
-    <div class="ask" data-reveal>
-      <h2 id="contact-title" class="display">Send us the site and the scope. We'll quote.</h2>
-      <a class="btn" href={quoteHref}>
-        Request a quotation
-        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </div>
+    <h2 id="contact-title" class="visually-hidden">Contact details</h2>
 
     <div class="offices">
       {offices.map((o, i) => (
@@ -41,13 +36,11 @@ const year = new Date().getFullYear();
 </section>
 
 <style>
-  .contact { background: var(--ink-bg); color: var(--ink-text); padding-top: var(--section); border-top: 1px solid var(--ink-border); }
-  .ask { text-align: center; margin-bottom: var(--s6); }
-  .ask .label { justify-content: center; }
-  h2 { font-size: var(--step-5); margin: 0 auto var(--s5); max-width: 18ch; color: #fff; }
+  /* Compact: the photo band above does the asking, so this is just the details. Gaps ~60–80px on desktop. */
+  .contact { background: var(--ink-bg); color: var(--ink-text); padding-top: var(--s5); }
 
-  .offices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); border-top: 1px solid var(--ink-border); }
-  .office { padding: var(--s4) var(--s3) var(--s4) 0; border-bottom: 1px solid var(--ink-border); }
+  .offices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .office { padding: var(--s3) var(--s3) var(--s3) 0; border-bottom: 1px solid var(--ink-border); }
   @media (min-width: 860px) {
     .office { border-bottom: 0; }
     .office + .office { border-left: 1px solid var(--ink-border); padding-left: var(--s3); }
@@ -58,13 +51,13 @@ const year = new Date().getFullYear();
   .textlink:hover { text-decoration-color: currentColor; }
   .tel { font-family: var(--font-mono); font-weight: 500; font-size: var(--step-1); color: #fff; word-break: break-word; }
 
-  .signoff { margin: var(--s7) auto var(--section); max-width: 40rem; text-align: center; border-top: 1px solid var(--ink-border); padding-top: var(--s5); }
-  blockquote { font-family: var(--font-display); font-stretch: 90%; font-weight: 600; font-size: var(--step-3); line-height: 1.2; letter-spacing: -.01em; color: #fff; text-wrap: balance; }
+  .signoff { margin: var(--s4) auto var(--s6); max-width: 40rem; text-align: center; border-top: 1px solid var(--ink-border); padding-top: var(--s4); }
+  blockquote { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--step-3); line-height: 1.2; letter-spacing: -.01em; color: #fff; text-wrap: balance; }
   blockquote::before { content: "“"; color: var(--ink-accent); }
   blockquote::after { content: "”"; color: var(--ink-accent); }
   figcaption { margin-top: var(--s3); font-family: var(--font-mono); font-size: var(--step--1); color: var(--ink-text); }
   figcaption span { display: block; color: var(--ink-muted); margin-top: 2px; }
 
-  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s2); padding-block: var(--s4); border-top: 1px solid var(--ink-border); font-size: var(--step--1); color: var(--ink-muted); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s2); padding-block: var(--s3); border-top: 1px solid var(--ink-border); font-size: var(--step--1); color: var(--ink-muted); }
   .foot img { height: 36px; width: auto; }
 </style>

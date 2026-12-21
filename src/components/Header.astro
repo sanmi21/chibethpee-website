@@ -1,17 +1,22 @@
 ---
 import { company, quoteHref } from '../data/site';
+// home: the one-page site. Other pages (e.g. /doors/) point the section links back to the home page;
+// Contact stays on the page, since every page ends with the contact details.
+interface Props { home?: boolean }
+const { home = true } = Astro.props;
+const base = home ? '' : '/';
 const links = [
-  { href: '#about', label: 'Who we are' },
-  { href: '#services', label: 'Services' },
-  { href: '#clients', label: 'Clients' },
-  { href: '#record', label: 'Track record' },
+  { href: `${base}#about`, label: 'Who we are' },
+  { href: `${base}#services`, label: 'Services' },
+  { href: `${base}#clients`, label: 'Clients' },
+  { href: `${base}#record`, label: 'Track record' },
   { href: '#contact', label: 'Contact' },
 ];
 ---
 <header class="site-header" data-header>
   <!-- Full width, three zones: logo far left · links dead centre · button far right -->
   <div class="bar">
-    <a class="brand" href="#top" aria-label={`${company.name}, back to top`}>
+    <a class="brand" href={home ? '#top' : '/'} aria-label={home ? `${company.name}, back to top` : `${company.name}, home`}>
       <img class="logo-light" src="/assets/img/logo-simple-reversed.svg" alt="" width="858" height="146" />
       <img class="logo-dark" src="/assets/img/logo-simple.svg" alt="" width="858" height="146" />
     </a>
@@ -24,10 +29,10 @@ const links = [
       </ul>
       <span class="indicator" aria-hidden="true" data-indicator></span>
       <!-- the menu panel's own copy of the button (phones/tablets) -->
-      <a class="btn quote quote-panel" href={quoteHref}>Request a quote</a>
+      <a class="btn quote quote-panel" href={quoteHref}><span class="btn-label">Request a quote</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </nav>
     <!-- the bar's button, far right (desktop) -->
-    <a class="btn btn-sm quote quote-bar" href={quoteHref}>Request a quote</a>
+    <a class="btn btn-sm quote quote-bar" href={quoteHref}><span class="btn-label">Request a quote</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 </header>
 
@@ -94,7 +99,7 @@ const links = [
     }
     .nav.is-open { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
     .nav ul { flex-direction: column; gap: 0; }
-    .nav ul a { display: block; padding: var(--s2) 0; border-bottom: 1px solid var(--border); font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: 700; font-size: var(--step-2); color: var(--text); }
+    .nav ul a { display: block; padding: var(--s2) 0; border-bottom: 1px solid var(--border); font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--step-2); color: var(--text); }
     .indicator { display: none; }
     .quote-panel { height: 48px; padding: 0 24px; font-size: var(--step-0); }
   }
