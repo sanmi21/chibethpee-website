@@ -143,7 +143,7 @@ const slides = [
   @keyframes nudge { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(3px); } }
 
   /* Controls: thin progress lines + pause, bottom right, frosted glass */
-  .slide-ui { position: absolute; right: var(--gutter); bottom: var(--s3); z-index: 3; display: flex; align-items: center; gap: var(--s2); }
+  .slide-ui { position: absolute; right: var(--nav-gutter); /* lines up with the nav button above */ bottom: var(--s3); z-index: 3; display: flex; align-items: center; gap: var(--s2); }
   .ticks { display: flex; gap: 6px; }
   .tick { width: 34px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; align-items: center; }
   .tick span { display: block; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .3); position: relative; overflow: hidden; }

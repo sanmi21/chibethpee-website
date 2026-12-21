@@ -42,8 +42,14 @@
   --s-1: 4px; --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px;
   --s5: 48px; --s6: 64px; --s7: 96px; --s8: 128px;
   --section: clamp(var(--s6), 10vw, var(--s8));
-  --gutter: clamp(var(--s2), 4vw, var(--s5));
-  --max: 1200px;
+  /* Two sets of edges (Mercury-style layering):
+     - CONTENT (--gutter, --max): every section's .wrap. On laptops/desktops it sits further in than the nav.
+     - NAV (--nav-gutter, --nav-max): the header bar only. Hugs the window edges on laptops/desktops.
+     On phones/tablets both use the same small padding so the edges stay aligned. Breakpoints below. */
+  --gutter: 14px;                 /* phones */
+  --nav-gutter: 14px;
+  --max: 1632px;                  /* content column cap (≈1440px of content inside the padding) */
+  --nav-max: 2200px;              /* nav spreads almost edge to edge; capped only on ultra-wide monitors */
   --radius: 2px;
 
   /* ── Motion ─────────────────────────────────────────── */
@@ -52,4 +58,14 @@
   --dur-ui: 250ms;
   --dur-reveal: 550ms;
   --stagger: 70ms;
+}
+
+/* Tablets: a little tighter than before (≈23px at 768px, was ≈31px) */
+@media (min-width: 600px) {
+  :root { --gutter: clamp(20px, 3vw, 28px); --nav-gutter: clamp(20px, 3vw, 28px); }
+}
+/* Laptops/desktops: content padding grows faster than the nav's, so the content sits inside the nav's edges
+   (1280px → 77px vs nav 51px; 1440px → 86px vs 58px; 1880px → content capped at ~1440px vs nav 72px) */
+@media (min-width: 980px) {
+  :root { --gutter: clamp(48px, 6vw, 96px); --nav-gutter: clamp(16px, 4vw, 72px); }
 }
