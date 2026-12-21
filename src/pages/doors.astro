@@ -7,7 +7,7 @@ import QuoteBand from '../components/QuoteBand.astro';
 import Contact from '../components/Contact.astro';
 import { doors, doorQuoteHref, offices, company } from '../data/site';
 
-const styles = ['Contemporary', 'Wood grain', 'Classic'] as const;
+const styles = ['Contemporary', 'Wood grain', 'Classic', 'Glazed'] as const;
 const count = (s: string) => doors.filter((d) => d.style === s).length;
 const src = (file: string, w: number) => `/assets/media/doors/${file}-${w}.webp`;
 const askHref = (name: string) => `mailto:${company.email}?subject=${encodeURIComponent(`Quotation request: security door (${name})`)}`;
@@ -15,7 +15,7 @@ const [abuja] = offices;
 ---
 <Base
   title="Security doors: sales and installation | Chibethpee"
-  description="Security doors supplied and fitted by Chibethpee in Lagos and Abuja: contemporary, wood-grain and classic finishes. Browse the range and request a quotation."
+  description="Security doors supplied and fitted by Chibethpee in Lagos and Abuja: contemporary, wood-grain, classic and glazed designs. Browse the range and request a quotation."
 >
   <Header home={false} />
   <main id="main">
