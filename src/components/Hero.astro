@@ -1,8 +1,8 @@
 ---
-import { quoteHref, offices, serviceCount } from '../data/site';
-const headline = 'Facility maintenance, construction and CCTV in Lagos and Abuja.';
+import { quoteHref, offices } from '../data/site';
+const headline = 'Facility maintenance, Construction and CCTV in Lagos and Abuja.';
 // Two sentences: each gets its own line on larger screens (like Mercury), and they flow together on phones
-const sentences = ['Upkeep, repairs and security from one contractor.', 'Past clients include the US Embassy, USAID and ICRC.'];
+const sentences = ['Upkeep, Repairs and Security from one contractor.', 'Past clients include the US Embassy, USAID and ICRC.'];
 const abuja = offices[0];
 
 // Hero slideshow. Each slide drifts slowly (zoom + pan) in its own direction, so the motion never repeats exactly.
@@ -12,23 +12,25 @@ const abuja = offices[0];
 const H = '/assets/media/headline';
 const slides: { srcset: string; wide?: string; src: string; w: number; h: number; alt: string; pos: string; posMobile: string; tx: string; ty: string }[] = [
   {
-    srcset: '/assets/media/hero-cctv-1000.webp 1000w, /assets/media/hero-cctv.webp 1600w, /assets/media/hero-cctv-2560.webp 2512w',
-    src: '/assets/media/hero-cctv.webp', w: 1600, h: 918,
-    alt: 'A steel CCTV cross-arm with two bullet cameras and a copper lightning arrestor, assembled on site before installation.',
-    pos: '50% 45%', posMobile: '88% 50%', tx: '-1.6%', ty: '-0.8%',
+    srcset: `${H}/1-roof-trusses-1000.webp 1000w, ${H}/1-roof-trusses-1600.webp 1600w`,
+    wide: `${H}/1-roof-trusses-wide-1600.webp 1600w, ${H}/1-roof-trusses-wide-2400.webp 2400w`,
+    src: `${H}/1-roof-trusses-wide-1600.webp`, w: 1600, h: 1200,
+    alt: 'The underside of a steel-framed roof: red steel trusses and purlins carrying corrugated metal sheets.',
+    pos: '50% 50%', posMobile: '50% 50%', tx: '-1.2%', ty: '1.2%',
+  },
+  {
+    // Technician fitting a bullet camera onto the steel cross-arm (AI-upscaled; the wide crop keeps him and both cameras in frame)
+    srcset: `${H}/hero-pole-1000.webp 1000w, ${H}/hero-pole-1600.webp 1600w`,
+    wide: `${H}/hero-pole-wide-1600.webp 1600w, ${H}/hero-pole-wide-2400.webp 2400w, ${H}/hero-pole-wide-3072.webp 3072w`,
+    src: `${H}/hero-pole-wide-1600.webp`, w: 1600, h: 1024,
+    alt: 'A Chibethpee technician fits a bullet camera onto a steel CCTV cross-arm with a copper lightning rod, while a colleague holds the arm steady.',
+    pos: '50% 52%', posMobile: '35% 50%', tx: '-1.2%', ty: '0.4%',
   },
   {
     srcset: '/assets/media/hero-control-1000.webp 1000w, /assets/media/hero-control.webp 1600w, /assets/media/hero-control-2400.webp 2400w',
     src: '/assets/media/hero-control.webp', w: 1600, h: 1152,
     alt: 'A security office wall of three monitors showing grids of live CCTV camera feeds.',
     pos: '50% 42%', posMobile: '42% 45%', tx: '1.4%', ty: '1%',
-  },
-  {
-    srcset: `${H}/1-roof-trusses-1000.webp 1000w, ${H}/1-roof-trusses-1600.webp 1600w`,
-    wide: `${H}/1-roof-trusses-wide-1600.webp 1600w, ${H}/1-roof-trusses-wide-2400.webp 2400w`,
-    src: `${H}/1-roof-trusses-wide-1600.webp`, w: 1600, h: 1200,
-    alt: 'The underside of a steel-framed roof: red steel trusses and purlins carrying corrugated metal sheets.',
-    pos: '50% 50%', posMobile: '50% 50%', tx: '-1.2%', ty: '1.2%',
   },
   {
     srcset: `${H}/4-red-gate-install-1000.webp 1000w, ${H}/4-red-gate-install-1600.webp 1600w`,
@@ -60,16 +62,6 @@ const slides: { srcset: string; wide?: string; src: string; w: number; h: number
       ))}
     </div>
 
-    <!-- Facts line: a small preview of what's below; tapping it scrolls to About us -->
-    <a class="teaser" href="#about" data-teaser aria-label={`${serviceCount} services, 7 client organisations, Lagos and Abuja. Go to Who we are.`}>
-      <span><b>{serviceCount}</b> services</span>
-      <i aria-hidden="true">·</i>
-      <span><b>7</b> <span class="full">client organisations</span><span class="short">clients</span></span>
-      <i aria-hidden="true">·</i>
-      <span>Lagos &amp; Abuja</span>
-      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5"/></svg>
-    </a>
-
     <!-- Slideshow controls: progress lines (click to jump) and pause/play -->
     <div class="slide-ui" data-slide-ui>
       <div class="ticks">
@@ -84,18 +76,21 @@ const slides: { srcset: string; wide?: string; src: string; w: number; h: number
     </div>
 
     <div class="wrap">
+      <!-- Ruled layout: headline, a thin rule, then the line and buttons in one row (bottom left) -->
       <div class="copy">
-        <!-- Free-flowing text; the browser balances the line lengths so the block stays neat at any width -->
         <div class="block">
           <h1 id="hero-title">{headline}</h1>
-          <p class="sub">{sentences.map((s) => <><span>{s}</span>{' '}</>)}</p>
         </div>
+        <hr class="rule" />
+        <div class="rest">
+        <p class="sub">{sentences.map((s) => <><span>{s}</span>{' '}</>)}</p>
         <div class="cta">
           <a class="btn" href={quoteHref}><span class="btn-label">Request a quotation</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn btn-glass" href={`tel:${abuja.tel}`}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
             Call {abuja.phone}
           </a>
+        </div>
         </div>
       </div>
     </div>
@@ -109,10 +104,11 @@ const slides: { srcset: string; wide?: string; src: string; w: number; h: number
     /* Fill the whole screen. svh = the visible height on phones (excludes the browser's address bar);
        the vh line is a fallback for older browsers. 560px floor keeps the text from cramping on short screens. */
     min-height: max(560px, calc(100vh / var(--page-zoom))); min-height: max(560px, calc(100svh / var(--page-zoom)));
-    display: flex; align-items: center;
+    display: flex; align-items: flex-end;   /* text sits at the bottom of the photo */
     background: var(--ink-bg); color: var(--ink-text);
   }
-  .stage .wrap { width: 100%; }
+  /* hero text follows the nav's edges (not the narrower content column), so it lines up with the logo */
+  .stage .wrap { width: 100%; max-width: var(--nav-max); padding-inline: var(--nav-gutter); }
   /* Room for the fixed nav, plus a soft top shade so the nav stays readable over the photo */
   .stage { padding-top: 76px; }
   .stage::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 180px; z-index: -1; background: linear-gradient(to bottom, rgba(14, 24, 36, .55), transparent); }
@@ -135,34 +131,6 @@ const slides: { srcset: string; wide?: string; src: string; w: number; h: number
   @keyframes drift { from { transform: scale(1.02) translate3d(0, 0, 0); } to { transform: scale(1.1) translate3d(var(--tx), var(--ty), 0); } }
   @keyframes slides-in { from { opacity: 0; } to { opacity: 1; } }
 
-  /* Facts line, bottom centre */
-  .teaser {
-    position: absolute; z-index: 3; left: 0; right: 0; bottom: var(--s3); margin-inline: auto; width: max-content; max-width: calc(100% - 2 * var(--gutter));
-    display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 6px;
-    font: 500 var(--step--1)/1 var(--font-mono); letter-spacing: .02em; color: var(--ink-muted); text-decoration: none; white-space: nowrap;
-    text-shadow: 0 1px 10px rgba(10, 16, 24, .7), 0 0 2px rgba(10, 16, 24, .5); /* stays legible over bright parts of either photo */
-    transition: opacity .6s var(--soft, ease), color .3s cubic-bezier(0, 0, .2, 1);
-  }
-  .teaser b { color: #fff; font-weight: 500; }
-  .teaser i { font-style: normal; opacity: .55; }
-  .teaser svg { flex: none; color: #fff; margin-left: 2px; }
-  .teaser:hover { color: #fff; }
-  .teaser:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
-  .teaser .short { display: none; }
-  .teaser.is-hidden { opacity: 0; pointer-events: none; }
-  @media (max-width: 600px) {
-    .teaser { bottom: calc(var(--s3) + 44px); }   /* sits above the slideshow controls */
-    .teaser .full { display: none; }
-    .teaser .short { display: inline; }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    /* "backwards" = hold the start state only during the delay, then let go, so the scroll fade-out can take over */
-    .teaser { animation: teaser-in .9s cubic-bezier(.45, 0, .25, 1) backwards; animation-delay: .9s; }
-    .teaser svg { animation: nudge 2.6s cubic-bezier(.45, 0, .55, 1) infinite; animation-delay: 2s; }
-  }
-  @keyframes teaser-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-  @keyframes nudge { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(3px); } }
-
   /* Controls: thin progress lines + pause, bottom right, frosted glass */
   .slide-ui { position: absolute; right: var(--nav-gutter); /* lines up with the nav button above */ bottom: var(--s3); z-index: 3; display: flex; align-items: center; gap: var(--s2); }
   .ticks { display: flex; gap: 6px; }
@@ -181,17 +149,20 @@ const slides: { srcset: string; wide?: string; src: string; w: number; h: number
   .play-toggle .i-play, .play-toggle[data-state="paused"] .i-pause { display: none; }
   .play-toggle[data-state="paused"] .i-play { display: block; }
   .slide-ui :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-  /* Dark tint: deepest in the middle behind the centred text, easing off toward the edges */
+  /* Dark tint: deepest at the bottom left behind the text, so the top and right of the photo stay bright */
   .stage::after {
     content: ""; position: absolute; inset: 0; z-index: -1;
-    background: radial-gradient(ellipse 70% 65% at 50% 52%, rgba(14, 24, 36, .74) 0%, rgba(14, 24, 36, .6) 55%, rgba(14, 24, 36, .4) 100%);
+    background:
+      linear-gradient(to top, rgba(10, 17, 26, .9) 0%, rgba(10, 17, 26, .55) 38%, rgba(10, 17, 26, .15) 70%, rgba(10, 17, 26, .35) 100%),
+      linear-gradient(to right, rgba(10, 17, 26, .55) 0%, rgba(10, 17, 26, 0) 60%);
   }
-  .copy { max-width: 64rem; margin-inline: auto; padding-block: var(--s7); text-align: center; }
+  /* bottom room clears the slideshow controls */
+  .copy { padding-top: var(--s7); padding-bottom: calc(var(--s7) + 24px); text-align: left; }
 
   @media (max-width: 959px) {
     .stage { padding-top: 64px; }
-    .stage::after { background: rgba(14, 24, 36, .7); }
-    .copy { padding-block: var(--s6); }
+    .stage::after { background: linear-gradient(to top, rgba(10, 17, 26, .9) 0%, rgba(10, 17, 26, .6) 50%, rgba(10, 17, 26, .35) 100%); }
+    .copy { padding-top: var(--s6); padding-bottom: calc(var(--s6) + 40px); }
   }
 
   /* ── Copy ───────────────────────────────────────────────── */
@@ -201,35 +172,32 @@ const slides: { srcset: string; wide?: string; src: string; w: number; h: number
     font-family: var(--font-display); font-weight: var(--display-weight);
     /* min 2.15rem: small enough that "construction and CCTV" still fits one line on a 375px phone */
     font-size: clamp(2.15rem, 1rem + 4.7vw, 4.9rem); line-height: 1.02; letter-spacing: -.02em;
-    color: #F1EEF4; max-width: 12.5em; margin: 0 auto var(--s4); text-wrap: balance;
+    color: #F4F1EA; max-width: 13em; margin: 0; text-wrap: balance;
   }
   /* Line under it: calmer body type, slightly softer colour; one sentence per line from 700px up */
   .sub {
     font-size: clamp(1.06rem, .92rem + .55vw, 1.32rem); line-height: 1.45; font-weight: 400; letter-spacing: .003em;
-    color: rgba(241, 238, 244, .84); max-width: 34em; margin-inline: auto; text-wrap: balance;
+    color: rgba(241, 238, 244, .84); max-width: 46ch; margin: 0; text-wrap: pretty;
   }
   @media (min-width: 700px) { .sub span { display: block; } }
-  .cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--s2); margin-top: var(--s5); }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+  /* thin rule between the headline and the line + buttons */
+  .rule { border: 0; height: 1px; background: rgba(255, 255, 255, .28); margin: var(--s4) 0; max-width: 980px; }
+  .rest { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); }
 
   /* ── Motion: headline rises line by line; the photo comes into focus ── */
   @media (prefers-reduced-motion: no-preference) {
     .block { animation: fade var(--dur-reveal) var(--ease) both; animation-delay: 80ms; }
-    .cta { animation: fade var(--dur-reveal) var(--ease) both; animation-delay: 420ms; }
+    .rule { animation: draw .9s var(--ease) both; animation-delay: 300ms; transform-origin: left; }
+    .rest { animation: fade var(--dur-reveal) var(--ease) both; animation-delay: 420ms; }
   }
+  @keyframes draw { from { transform: scaleX(0); } to { transform: none; } }
   @keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
   @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   @keyframes focus { from { opacity: 0; transform: scale(1.04); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
 </style>
 
 <script>
-  // ── Facts line: fade away once the visitor starts scrolling ──
-  const teaser = document.querySelector<HTMLElement>('[data-teaser]');
-  if (teaser) {
-    const onScroll = () => teaser.classList.toggle('is-hidden', window.scrollY > 40);
-    addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-  }
-
   // ── Slideshow ──────────────────────────────────────────────
   // Crossfade: the next photo fades in ON TOP of the current one (which stays fully visible),
   // then the old one is quietly removed once it's covered. Timings come from CSS (--hold, --xfade).
