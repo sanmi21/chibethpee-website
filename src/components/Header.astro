@@ -9,7 +9,6 @@ const links = [
   { href: `${base}#about`, label: 'Who we are' },
   { href: `${base}#services`, label: 'Services' },
   { href: `${base}#clients`, label: 'Clients' },
-  { href: `${base}#record`, label: 'Track record' },
   { href: '#contact', label: 'Contact' },
 ];
 ---
@@ -45,6 +44,8 @@ const links = [
   }
   .site-header.is-scrolled, .site-header.menu-open { background: rgba(246, 244, 239, .82); backdrop-filter: blur(12px) saturate(1.2); -webkit-backdrop-filter: blur(12px) saturate(1.2); border-bottom-color: var(--border); }
   @supports not (backdrop-filter: blur(1px)) { .site-header.is-scrolled, .site-header.menu-open { background: var(--bg); } }
+  /* phones and tablets: white page, so the scrolled header is frosted white too */
+  @media (max-width: 979px) { .site-header.is-scrolled, .site-header.menu-open { background: rgba(255, 255, 255, .88); } }
   .logo-dark { display: none; }
   .site-header:is(.is-scrolled, .menu-open) .logo-dark { display: block; }
   .site-header:is(.is-scrolled, .menu-open) .logo-light { display: none; }

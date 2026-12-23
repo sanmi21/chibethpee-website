@@ -93,6 +93,7 @@ export const clients = [
 ];
 
 // Track record, oldest first. `legacy` = delivered under the founder at Ambinab Nig Ltd.
+// Not shown on the site at the moment (section removed Dec 2026); kept here so the facts are not lost.
 export const timeline = [
   { when: '1999–2007', legacy: true, client: 'US Embassy, Lagos and Abuja', work: 'Maintenance and servicing of residential locations.' },
   { when: '2003–2007', legacy: true, client: 'USAID, Abuja', work: 'Maintenance and services of residential locations.' },

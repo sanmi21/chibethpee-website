@@ -78,3 +78,8 @@
   :root { --page-zoom: 0.9; }
   html { zoom: var(--page-zoom); }
 }
+
+/* Phones and tablets: pure white page background (laptops/desktops keep the warm paper tone) */
+@media (max-width: 979px) {
+  :root { --bg: #FFFFFF; }
+}
