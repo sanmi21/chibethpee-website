@@ -87,10 +87,11 @@ import Icon from './Icon.astro';
   .more-head h3 { font-size: var(--step-3); }
   .more-head p { color: var(--text-muted); max-width: 52ch; }
   .grid { list-style: none; padding: 0; display: grid; border-top: 1px solid var(--text); border-left: 1px solid var(--border); grid-template-columns: 1fr; }
-  /* 12 services fill whole rows at 2, 3 and 4 columns; the ask spans the last row */
-  @media (min-width: 520px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 800px) { .grid { grid-template-columns: repeat(3, 1fr); } }
-  @media (min-width: 1100px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+  /* 9 services + the ask tile always end on a full row:
+     2 cols: the ask takes the 10th cell · 3 cols: it spans a row of its own · 4 cols: it fills the last 3 cells */
+  @media (min-width: 520px) { .grid { grid-template-columns: repeat(2, 1fr); } .grid .ask { grid-column: auto; } }
+  @media (min-width: 800px) { .grid { grid-template-columns: repeat(3, 1fr); } .grid .ask { grid-column: 1 / -1; } }
+  @media (min-width: 1100px) { .grid { grid-template-columns: repeat(4, 1fr); } .grid .ask { grid-column: span 3; } }
   .grid li { display: grid; align-content: start; gap: var(--s1); padding: var(--s3); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); min-height: 168px; }
   .ic { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(163, 58, 46, .08); color: var(--accent); margin-bottom: var(--s1); transition: background-color var(--dur-ui) var(--ease), color var(--dur-ui) var(--ease); }
   .grid li:hover .ic { background: var(--accent); color: #fff; }

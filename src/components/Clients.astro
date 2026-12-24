@@ -1,34 +1,79 @@
 ---
-// 03 Clients: the establishments named in the profile, as a full-width wall of names
+// Our clients: a slowly moving carousel of client logos (full colour, no cards), each with its name underneath.
+// It stays inside the content column, lined up with the heading, and fades out at both ends.
+// The list is drawn twice so the loop is seamless; the copy is hidden from screen readers.
+// Hover (or focus) pauses it; with reduced motion it becomes a still, swipeable row.
 import { clients } from '../data/site';
 ---
 <section class="section clients section--alt" id="clients" aria-labelledby="clients-title">
   <div class="wrap">
     <div class="section-head" data-reveal>
-      <h2 id="clients-title" class="display">Where we've worked</h2>
+      <h2 id="clients-title" class="display">Our clients</h2>
       <p class="intro">Maintenance and make-ready, security upgrades and construction projects for:</p>
     </div>
-    <ul class="wall">
-      {clients.map((c, i) => (
-        <li data-reveal style={`--i:${i % 4}`}>
-          <span class="name">{c.name}</span>
-          <span class="where">{c.where}</span>
-        </li>
-      ))}
-    </ul>
+
+    <div class="marquee" data-reveal>
+      <div class="track">
+        {[0, 1].map((copy) => (
+          <ul class="set" role="list" aria-hidden={copy === 1 ? 'true' : undefined}>
+            {clients.map((c) => (
+              <li class="item">
+                <!-- eager: a moving strip defeats lazy-loading (logos would pop in late or stay blank) -->
+                <span class="mark"><img src={c.logo} alt="" loading="eager" decoding="async" /></span>
+                <span class="name">{c.name}</span>
+                {c.where && <span class="where">{c.where}</span>}
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
   </div>
 </section>
 
 <style>
   .section--alt { background: var(--bg-alt, #EFECE4); }
   .clients { border-top: 1px solid var(--border); }
-  .intro { color: var(--text-muted); font-size: var(--step-1); line-height: 1.45; max-width: 44ch; }
-  .wall { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--text); }
-  /* The US Embassy (first) takes a wider spot so every row of the 7 names fills */
-  @media (min-width: 560px) { .wall { grid-template-columns: repeat(2, 1fr); } .wall li:first-child { grid-column: span 2; } }
-  @media (min-width: 800px) { .wall { grid-template-columns: repeat(3, 1fr); } .wall li:first-child { grid-column: span 3; } }
-  @media (min-width: 1100px) { .wall { grid-template-columns: repeat(4, 1fr); } .wall li:first-child { grid-column: span 2; } }
-  .wall li { display: grid; gap: var(--s1); align-content: start; padding: var(--s4) var(--s3) var(--s4) 0; border-bottom: 1px solid var(--border); }
-  .name { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--step-3); line-height: 1.05; letter-spacing: -.015em; }
+  /* one line on large screens; wraps naturally on small ones */
+  .intro { color: var(--text-muted); font-size: var(--step-1); line-height: 1.45; }
+
+  /* Strip: inside the content column, soft fades at both ends */
+  .marquee {
+    --gap: var(--s6);
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+  }
+  .track { display: flex; width: max-content; }
+  .set { list-style: none; margin: 0; padding: 0 var(--gap) 0 0; display: flex; align-items: flex-start; gap: var(--gap); }
+
+  /* One client: logo, then name (and place, if known) underneath. No card: the logos sit on the section. */
+  .item { flex: none; width: 200px; display: grid; justify-items: center; text-align: center; gap: 6px; }
+  .mark { display: grid; place-items: center; width: 100%; height: 84px; margin-bottom: var(--s2); }
+  /* fixed height, width follows (capped), so wide wordmarks and square seals look evenly weighted */
+  .mark img { height: 72px; width: auto; max-width: 100%; object-fit: contain; }
+  .name { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--step-1); line-height: 1.15; letter-spacing: -.01em; color: var(--text); text-wrap: balance; }
   .where { font-family: var(--font-mono); font-size: var(--step--1); color: var(--text-muted); }
+
+  /* Motion: a slow, steady glide; pauses on hover so a name can be read */
+  @media (prefers-reduced-motion: no-preference) {
+    .track { animation: glide 50s linear infinite; }
+    .marquee:hover .track, .marquee:focus-within .track { animation-play-state: paused; }
+  }
+  @keyframes glide { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+
+  /* Reduced motion: a still row that can be swiped/scrolled, without the duplicate set */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+    .set[aria-hidden] { display: none; }
+  }
+
+  /* Phones: smaller logos and names, tighter spacing, so about two clients show at a time */
+  @media (max-width: 599px) {
+    .marquee { --gap: var(--s4); -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 10%, #000 90%, transparent 100%); }
+    .item { width: 140px; }
+    .mark { height: 60px; margin-bottom: var(--s1); }
+    .mark img { height: 52px; }
+    .name { font-size: var(--step-0); }
+  }
 </style>

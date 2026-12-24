@@ -48,15 +48,12 @@ export const services = [
   { name: 'Turnkey projects', detail: 'Design, build and manage', icon: 'key' },
   { name: 'Facility management', detail: 'Maintenance and make-ready of offices and residences', icon: 'building' },
   { name: 'Janitorial cleaning', detail: 'Cleaning and housekeeping services', icon: 'sparkle' },
-  { name: 'Fumigation', detail: 'Pesticide and pest control', icon: 'bug' },
   { name: 'Metal works', detail: '', icon: 'hammer' },
   { name: 'Mechanical and plumbing', detail: 'Installation and maintenance', icon: 'wrench' },
   { name: 'Electrical', detail: 'Installation and maintenance', icon: 'bolt' },
   { name: 'HVAC', detail: 'Air-conditioning installation and maintenance', icon: 'snowflake' },
-  { name: 'Joinery', detail: 'Installation and maintenance', icon: 'saw' },
   { name: 'Generators', detail: 'Installation and maintenance', icon: 'plug' },
   { name: 'Appliances', detail: 'Installation and maintenance', icon: 'appliance' },
-  { name: 'Swimming pools', detail: 'Maintenance and supply of chemical purifiers', icon: 'pool' },
 ];
 export const serviceCount = featuredServices.length + services.length;
 
@@ -82,14 +79,19 @@ export const doorQuoteHref = `mailto:chibethpee@yahoo.com?subject=${encodeURICom
 
 // Profile: "we have undertaken Maintenance and Make-Ready, Security Upgrading and some
 // construction projects in the following Establishments"
+// logo: official marks (Wikimedia Commons / English Wikipedia / the organisation's own site), Dec 2026.
+// NIAF has no surviving logo of its own; it shows the UK DFID mark (the department that funded and ran it).
 export const clients = [
-  { name: 'United States Embassy', where: 'Abuja and Lagos' },
-  { name: 'USAID', where: 'Abuja' },
-  { name: 'Clinton Health Access', where: 'Abuja' },
-  { name: 'Clinton Foundation', where: 'Kano and Port Harcourt' },
-  { name: 'International Committee of the Red Cross', where: 'Abuja' },
-  { name: 'Nigeria Infrastructure Advisory Facility', where: 'UKAID consultants' },
-  { name: 'Centre for Disease Control', where: 'Abuja main office' },
+  { name: 'United States Embassy', where: 'Abuja and Lagos', logo: '/assets/img/clients/us-embassy.svg' },
+  { name: 'USAID', where: 'Abuja', logo: '/assets/img/clients/usaid.svg' },
+  { name: 'Clinton Health Access', where: 'Abuja', logo: '/assets/img/clients/chai.svg' },
+  { name: 'Clinton Foundation', where: 'Kano and Port Harcourt', logo: '/assets/img/clients/clinton-foundation.png' },
+  { name: 'International Committee of the Red Cross', where: 'Abuja', logo: '/assets/img/clients/icrc.svg' },
+  { name: 'Nigeria Infrastructure Advisory Facility', where: 'UKAID consultants', logo: '/assets/img/clients/niaf-dfid.svg' },
+  { name: 'Centre for Disease Control', where: 'Abuja main office', logo: '/assets/img/clients/cdc.svg' },
+  // Added Dec 2026 at the company's request (no location given yet)
+  { name: 'DoD Walter Reed', where: '', logo: '/assets/img/clients/wrair.png' },
+  { name: 'Chevron', where: '', logo: '/assets/img/clients/chevron.svg' },
 ];
 
 // Track record, oldest first. `legacy` = delivered under the founder at Ambinab Nig Ltd.
@@ -104,6 +106,7 @@ export const timeline = [
 ];
 
 // Profile: work outside Nigeria and working relationships at home
+// Not shown on the site at the moment (Beyond Nigeria section removed Dec 2026); kept so the facts are not lost.
 export const reach = [
   { place: 'Cotonou, Benin Republic', detail: 'US Embassy facilities upgrade' },
   { place: 'Accra, Ghana', detail: 'US Embassy facilities upgrade' },
