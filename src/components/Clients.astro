@@ -21,7 +21,6 @@ import { clients } from '../data/site';
                 <!-- eager: a moving strip defeats lazy-loading (logos would pop in late or stay blank) -->
                 <span class="mark"><img src={c.logo} alt={c.showName ? "" : c.name} loading="eager" decoding="async" /></span>
                 {c.showName && <span class="name">{c.name}</span>}
-                {c.where && <span class="where">{c.where}</span>}
               </li>
             ))}
           </ul>
@@ -47,13 +46,12 @@ import { clients } from '../data/site';
   .track { display: flex; width: max-content; }
   .set { list-style: none; margin: 0; padding: 0 var(--gap) 0 0; display: flex; align-items: flex-start; gap: var(--gap); }
 
-  /* One client: logo, then name (and place, if known) underneath. No card: the logos sit on the section. */
+  /* One client: logo, then optional name underneath. No card: the logos sit on the section. */
   .item { flex: none; width: 200px; display: grid; justify-items: center; text-align: center; gap: 6px; }
   .mark { display: grid; place-items: center; width: 100%; height: 84px; margin-bottom: var(--s2); }
   /* fixed height, width follows (capped), so wide wordmarks and square seals look evenly weighted */
   .mark img { height: 72px; width: auto; max-width: 100%; object-fit: contain; }
   .name { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--step-1); line-height: 1.15; letter-spacing: -.01em; color: var(--text); text-wrap: balance; }
-  .where { font-family: var(--font-mono); font-size: var(--step--1); color: var(--text-muted); }
 
   /* Motion: a slow, steady glide; pauses on hover so a name can be read */
   @media (prefers-reduced-motion: no-preference) {

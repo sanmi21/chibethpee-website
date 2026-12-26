@@ -50,4 +50,4 @@ Brand notes and sources: [brand.md](brand.md).
 
 ## Client logo captions
 
-In [client data](src/data/site.ts), only DoD Walter Reed uses `showName: true`. The [carousel](src/components/Clients.astro) uses the other names as image alt text and keeps existing locations visible.
+In [client data](src/data/site.ts), only DoD Walter Reed uses `showName: true`. The [carousel](src/components/Clients.astro) uses the other names as image alt text and keeps the introduction visible while omitting location labels.
