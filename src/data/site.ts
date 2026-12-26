@@ -90,7 +90,7 @@ export const clients = [
   { name: 'Nigeria Infrastructure Advisory Facility', where: 'UKAID consultants', logo: '/assets/img/clients/niaf-dfid.svg' },
   { name: 'Centre for Disease Control', where: 'Abuja main office', logo: '/assets/img/clients/cdc.svg' },
   // Added Dec 2026 at the company's request (no location given yet)
-  { name: 'DoD Walter Reed', where: '', logo: '/assets/img/clients/wrair.png' },
+  { name: 'DoD Walter Reed', showName: true, where: '', logo: '/assets/img/clients/wrair.png' },
   { name: 'Chevron', where: '', logo: '/assets/img/clients/chevron.svg' },
 ];
 

@@ -47,3 +47,7 @@ Brand notes and sources: [brand.md](brand.md).
 - [ ] Business email on the domain to replace the Yahoo address
 - [ ] Original logo artwork from the designer, if available
 - [ ] Unused media: two short crew videos (heavy filter, low resolution) and a posed hi-vis photo were left out
+
+## Client logo captions
+
+In [client data](src/data/site.ts), only DoD Walter Reed uses `showName: true`. The [carousel](src/components/Clients.astro) uses the other names as image alt text and keeps existing locations visible.

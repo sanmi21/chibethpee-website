@@ -1,5 +1,5 @@
 ---
-// Our clients: a slowly moving carousel of client logos (full colour, no cards), each with its name underneath.
+// Our clients: a slowly moving carousel of client logos (full colour, no cards), only DoD Walter Reed has a visible name.
 // It stays inside the content column, lined up with the heading, and fades out at both ends.
 // The list is drawn twice so the loop is seamless; the copy is hidden from screen readers.
 // Hover (or focus) pauses it; with reduced motion it becomes a still, swipeable row.
@@ -19,8 +19,8 @@ import { clients } from '../data/site';
             {clients.map((c) => (
               <li class="item">
                 <!-- eager: a moving strip defeats lazy-loading (logos would pop in late or stay blank) -->
-                <span class="mark"><img src={c.logo} alt="" loading="eager" decoding="async" /></span>
-                <span class="name">{c.name}</span>
+                <span class="mark"><img src={c.logo} alt={c.showName ? "" : c.name} loading="eager" decoding="async" /></span>
+                {c.showName && <span class="name">{c.name}</span>}
                 {c.where && <span class="where">{c.where}</span>}
               </li>
             ))}
