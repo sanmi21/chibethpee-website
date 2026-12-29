@@ -51,3 +51,7 @@ Brand notes and sources: [brand.md](brand.md).
 ## Client logo captions
 
 In [client data](src/data/site.ts), only DoD Walter Reed uses `showName: true`. The [carousel](src/components/Clients.astro) uses the other names as image alt text and keeps the introduction visible while omitting location labels.
+
+## Security doors
+
+The first entry in [doors](src/data/site.ts) supplies the homepage card and centre photo in the [gallery](src/pages/doors.astro) header. The next two flank it on desktop. Each entry needs matching `-600.webp` and `-1200.webp` files in `public/assets/media/doors/`. Check the first card, style filters and full-screen viewer after reordering.

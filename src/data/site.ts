@@ -16,6 +16,31 @@ export const offices = [
   { city: 'Lagos', lines: ['KM 3 Lagos–Badagry Expressway', 'Opp. General Filling Station', 'Alafia Bus Stop, Lagos'], phone: '0803 330 3535', tel: '+2348033303535' },
 ];
 
+// Door gallery (/doors/). Names describe what is visible in each photo; no specs or prices are claimed.
+export type DoorStyle = 'Contemporary' | 'Wood grain' | 'Classic' | 'Glazed';
+export const doors: { file: string; name: string; note: string; style: DoorStyle }[] = [
+  { file: '16-copper-diamond', name: 'Copper diamond', note: 'Copper-tone double doors with diamond details along the frame', style: 'Classic' },
+  { file: '15-medallion-double', name: 'Medallion double', note: 'Dark metal double doors with twin medallions and a scrolled crown', style: 'Classic' },
+  { file: '4-bronze-classical-double', name: 'Bronze classic, double leaf', note: 'Raised mouldings, side leaf and steel pull bar', style: 'Classic' },
+  { file: '14-charcoal-raised-panels', name: 'Charcoal panelled', note: 'Charcoal with two raised panels, shown in its frame', style: 'Classic' },
+  { file: '17-gold-scroll', name: 'Gold scroll', note: 'Dark double doors with gold scrollwork and a fluted column', style: 'Classic' },
+  { file: '13-copper-ornate-double', name: 'Copper ornate, double leaf', note: 'Embossed copper-tone scrollwork, with a side leaf', style: 'Classic' },
+  { file: '18-cube', name: 'Graphite cube', note: 'Geometric panels with alternating smooth and textured faces', style: 'Contemporary' },
+  { file: '19-slate', name: 'Mottled slate', note: 'Charcoal finish with a silver handle and narrow side panel', style: 'Contemporary' },
+  { file: '20-silver-band', name: 'Black with silver band', note: 'Glossy black face with a broad silver band', style: 'Contemporary' },
+  { file: '21-walnut-edge', name: 'Walnut with dark trim', note: 'Wood-grain face with a dark ribbed edge, shown open', style: 'Wood grain' },
+  { file: '1-black-fluted', name: 'Black fluted', note: 'Matt black with fine vertical fluting', style: 'Contemporary' },
+  { file: '2-white-steel-inlay', name: 'White with steel inlays', note: 'Gloss white, four brushed-steel inlay lines', style: 'Contemporary' },
+  { file: '3-grey-brushed-grooved', name: 'Brushed grey', note: 'Brushed grey texture with black grooves', style: 'Contemporary' },
+  { file: '5-charcoal-grooved', name: 'Charcoal grooved', note: 'Charcoal with horizontal grooves, shown fitted', style: 'Contemporary' },
+  { file: '6-rosewood-grain', name: 'Rosewood grain', note: 'Rosewood-grain finish, shown fitted', style: 'Wood grain' },
+  { file: '7-walnut-grain', name: 'Walnut grain', note: 'Walnut-grain finish, flush face', style: 'Wood grain' },
+  { file: '8-graphite-ribbed-stripe', name: 'Graphite stripe', note: 'Graphite with a ribbed vertical stripe', style: 'Contemporary' },
+  { file: '9-white-glazed-grid', name: 'White glazed', note: 'White frame, full-length glass with a grid', style: 'Glazed' },
+  { file: '10-grey-half-glazed', name: 'Grey half-glazed', note: 'Grey, glass upper panel with a grid', style: 'Glazed' },
+  { file: '11-brown-half-glazed', name: 'Brown half-glazed', note: 'Dark brown, glass upper panel with a grid', style: 'Glazed' },
+  { file: '12-black-glazed-grid', name: 'Black glazed', note: 'Black frame, full-length glass with a grid', style: 'Glazed' },
+];
 // Lead services: shown first as large photo cards.
 // Doors: added by the company (Dec 2026). CCTV and construction: from the profile's service list.
 export const featuredServices = [
@@ -23,8 +48,8 @@ export const featuredServices = [
     key: 'doors', name: 'Security doors',
     detail: 'Security doors supplied and fitted, in contemporary, wood-grain, classic and glazed designs.',
     href: '/doors/', cta: 'See the door gallery',
-    img: '/assets/media/doors/1-black-fluted-600.webp', img2x: '/assets/media/doors/1-black-fluted-1200.webp', pos: '50% 40%',
-    alt: 'A matt black security door with fine vertical fluting, standing in a workshop.',
+    img: `/assets/media/doors/${doors[0].file}-600.webp`, img2x: `/assets/media/doors/${doors[0].file}-1200.webp`, pos: '50% 40%',
+    alt: doors[0].note,
   },
   {
     key: 'cctv', name: 'CCTV and security systems',
@@ -57,24 +82,6 @@ export const services = [
 ];
 export const serviceCount = featuredServices.length + services.length;
 
-// Door gallery (/doors/). Names describe what is visible in each photo; no specs or prices are claimed.
-export type DoorStyle = 'Contemporary' | 'Wood grain' | 'Classic' | 'Glazed';
-export const doors: { file: string; name: string; note: string; style: DoorStyle }[] = [
-  { file: '1-black-fluted', name: 'Black fluted', note: 'Matt black with fine vertical fluting', style: 'Contemporary' },
-  { file: '2-white-steel-inlay', name: 'White with steel inlays', note: 'Gloss white, four brushed-steel inlay lines', style: 'Contemporary' },
-  { file: '3-grey-brushed-grooved', name: 'Brushed grey', note: 'Brushed grey texture with black grooves', style: 'Contemporary' },
-  { file: '4-bronze-classical-double', name: 'Bronze classic, double leaf', note: 'Raised mouldings, side leaf and steel pull bar', style: 'Classic' },
-  { file: '5-charcoal-grooved', name: 'Charcoal grooved', note: 'Charcoal with horizontal grooves, shown fitted', style: 'Contemporary' },
-  { file: '6-rosewood-grain', name: 'Rosewood grain', note: 'Rosewood-grain finish, shown fitted', style: 'Wood grain' },
-  { file: '7-walnut-grain', name: 'Walnut grain', note: 'Walnut-grain finish, flush face', style: 'Wood grain' },
-  { file: '8-graphite-ribbed-stripe', name: 'Graphite stripe', note: 'Graphite with a ribbed vertical stripe', style: 'Contemporary' },
-  { file: '9-white-glazed-grid', name: 'White glazed', note: 'White frame, full-length glass with a grid', style: 'Glazed' },
-  { file: '10-grey-half-glazed', name: 'Grey half-glazed', note: 'Grey, glass upper panel with a grid', style: 'Glazed' },
-  { file: '11-brown-half-glazed', name: 'Brown half-glazed', note: 'Dark brown, glass upper panel with a grid', style: 'Glazed' },
-  { file: '12-black-glazed-grid', name: 'Black glazed', note: 'Black frame, full-length glass with a grid', style: 'Glazed' },
-  { file: '13-copper-ornate-double', name: 'Copper ornate, double leaf', note: 'Embossed copper-tone scrollwork, with a side leaf', style: 'Classic' },
-  { file: '14-charcoal-raised-panels', name: 'Charcoal panelled', note: 'Charcoal with two raised panels, shown in its frame', style: 'Classic' },
-];
 export const doorQuoteHref = `mailto:chibethpee@yahoo.com?subject=${encodeURIComponent('Quotation request: security doors')}`;
 
 // Profile: "we have undertaken Maintenance and Make-Ready, Security Upgrading and some

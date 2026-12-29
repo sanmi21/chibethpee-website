@@ -33,7 +33,7 @@ const [abuja] = offices;
       </div>
       <!-- Desktop: three doors fanned out on the right, like samples leaning in a showroom -->
       <div class="fan" aria-hidden="true">
-        {['4-bronze-classical-double', '1-black-fluted', '7-walnut-grain'].map((file, i) => (
+        {[doors[2], doors[0], doors[1]].map(({ file }, i) => (
           <img src={src(file, 600)} width="600" height="800" alt="" style={`--n:${i - 1}`} />
         ))}
       </div>
